@@ -135,14 +135,15 @@ public class AeroliteSwordItem  extends SwordItem implements IHaveClientItemExte
         player.hurtMarked = true;
         player.fallDistance = 0.0f;
 
-        // Play effects
+        // Decrease item health
         player.getMainHandItem().hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+
+        // Play effects
         level.sendParticles(
             ParticleTypes.CLOUD,
             pos.getX() + 0.5d, pos.getY() + 0.5d, pos.getZ() + 0.5d, 8,
             0.5d, 0.5d, 0.5d, 0.5d
         );
-
         level.playSound(
             null,
             pos.getX() + 0.5d, pos.getY() + 0.5d, pos.getZ() + 0.5d,

@@ -22,7 +22,6 @@ public class AerolitePickaxeBlockEntityRenderer implements BlockEntityRenderer<A
             entity.getStack(),
             entity.getRelPosition(),
             entity.getNormal(),
-            entity.getRoll(),
             poseStack,
             buffer,
             entity.getLevel(),

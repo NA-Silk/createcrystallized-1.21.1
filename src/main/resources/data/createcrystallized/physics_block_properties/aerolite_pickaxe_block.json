@@ -1,0 +1,7 @@
+{
+  "selector": "createcrystallized:aerolite_pickaxe_block",
+  "properties": {
+    "sable:mass": 1.0,
+    "sable:drag": 20.0
+  }
+}

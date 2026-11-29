@@ -44,23 +44,9 @@ public class AerolitePickaxeBlockEntity extends BlockEntity {
         this.normal.set(normal);
     }
 
-    private float roll = 0.0f;
-    public float getRoll() {
-        return this.roll;
-    }
-    public void setRoll(float roll) {
-        this.roll = roll;
-    }
-
 
     public AerolitePickaxeBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
-    }
-
-
-    // TICK BEHAVIOR
-    public void tick() {
-        //CreateCrystallized.LOGGER.info("AerolitePickaxeBlockEntity is ticking");
     }
 
 
@@ -75,7 +61,6 @@ public class AerolitePickaxeBlockEntity extends BlockEntity {
         tag.putDouble("NormalX", this.normal.x);
         tag.putDouble("NormalY", this.normal.y);
         tag.putDouble("NormalZ", this.normal.z);
-        tag.putFloat("Roll", this.roll);
     }
 
     @Override
@@ -86,7 +71,6 @@ public class AerolitePickaxeBlockEntity extends BlockEntity {
             ItemStack.EMPTY;
         this.relPosition.set(tag.getDouble("RelPositionX"), tag.getDouble("RelPositionY"), tag.getDouble("RelPositionZ"));
         this.normal.set(tag.getDouble("NormalX"), tag.getDouble("NormalY"), tag.getDouble("NormalZ"));
-        this.roll = tag.getFloat("Roll");
     }
 
     @Override

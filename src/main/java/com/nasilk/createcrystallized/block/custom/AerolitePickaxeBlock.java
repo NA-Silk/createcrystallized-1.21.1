@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+// TODO Add drag
 public class AerolitePickaxeBlock extends DirectionalBlock implements IBE<AerolitePickaxeBlockEntity> {
     public static final MapCodec<PropulsiteThrusterBlock> CODEC = simpleCodec(PropulsiteThrusterBlock::new);
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
@@ -82,7 +83,12 @@ public class AerolitePickaxeBlock extends DirectionalBlock implements IBE<Aeroli
     @Override
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
         super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
-        if (!level.isClientSide && pos.relative(state.getValue(FACING)).equals(neighborPos)) {
+        if (!level.isClientSide &&
+            pos.relative(state.getValue(FACING).getOpposite()).equals(neighborPos) &&
+            level.getBlockEntity(pos) instanceof AerolitePickaxeBlockEntity be
+        ) {
+            ItemStack stack = be.popStack();
+            if (!stack.isEmpty()) Block.popResource(level, pos, stack);
             level.destroyBlock(pos, false);
         }
     }
@@ -113,11 +119,7 @@ public class AerolitePickaxeBlock extends DirectionalBlock implements IBE<Aeroli
     }
 
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        //formating is a lie told to you by big forma to sell more spaces
-        if (level.isClientSide || type != getBlockEntityType()) return null;
-        return (lvl, bp, bs, be) -> {
-            if (be instanceof AerolitePickaxeBlockEntity pickaxe) pickaxe.tick();
-        };
+        return null;
     }
 
     // PARTICLES

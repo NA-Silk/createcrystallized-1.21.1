@@ -115,15 +115,16 @@ public class AeroliteHoeItem extends HoeItem implements IHaveClientItemExtension
             return;
         }
 
-        // Play rare non-dust based effect
+        // Decrease item health on success
         if (result == null) return;
         player.getMainHandItem().hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+
+        // Play rare non-dust based effects
         level.sendParticles(
             ParticleTypes.CLOUD,
             blockPos.getX() + 0.5d, blockPos.getY() + 0.5d, blockPos.getZ() + 0.5d, 8,
             0.5d, 0.5d, 0.5d, 0.2d
         );
-
         level.playSound(
             null,
             blockPos,

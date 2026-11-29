@@ -5,11 +5,17 @@ import com.mojang.math.Axis;
 import com.nasilk.createcrystallized.item.entity.AerolitePickaxeItemEntity;
 import com.nasilk.createcrystallized.util.api.IHaveClientItemExtensions;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -20,10 +26,9 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import org.joml.Vector3f;
 
-// TODO Entire new idea, functionality moved to the aerolite hoe. Leaving room for another idea here.
-// Charge with right click -> release right click -> embed as an entity into a block -> if on sublevel -> apply drag at pos
-// Make embeddable item abstract
-// Right click with empty hand to pick up, return to inventory directly
+// Charge with right click -> release right click -> embed as an entity into a block -> if on sublevel, apply drag at pos
+// TODO Make embeddable item abstract
+// TODO Right click with empty hand to pick up, return to inventory directly (or not, like is this really necessary?)
 public class AerolitePickaxeItem extends PickaxeItem implements ProjectileItem, IHaveClientItemExtensions {
     public static final int MAX_CHARGE = 40;
     public static final DustParticleOptions DUST = new DustParticleOptions(new Vector3f(0.55f, 0.65f, 0.85f),1.2f);
@@ -81,18 +86,38 @@ public class AerolitePickaxeItem extends PickaxeItem implements ProjectileItem, 
             int charge = Math.min(MAX_CHARGE, getUseDuration(stack, entity) - timeLeft);
             if (level.isClientSide || charge < 30) return;
 
+            // Get stack in current hand
             InteractionHand hand = player.getUsedItemHand();
             ItemStack heldStack = player.getItemInHand(hand);
             if (heldStack.isEmpty()) return;
 
+            // Decrease item health
+            heldStack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+
+            // Create entity
             AerolitePickaxeItemEntity pickaxe = new AerolitePickaxeItemEntity(level, player, heldStack.copyWithCount(1));
-            pickaxe.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 2.5f, 1.0f);
+            pickaxe.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0f, 1.25f, 0.75f);
             pickaxe.pickup = AbstractArrow.Pickup.ALLOWED;
 
+            // Play effects
             if (level.addFreshEntity(pickaxe)) {
                 player.getCooldowns().addCooldown(this, charge / 2);
                 player.swing(InteractionHand.MAIN_HAND);
                 heldStack.shrink(1);
+
+                if (!(level instanceof ServerLevel serverLevel)) return;
+                BlockPos pos = player.blockPosition();
+                serverLevel.sendParticles(
+                    ParticleTypes.CLOUD,
+                    pos.getX() + 0.5d, pos.getY() + 0.5d, pos.getZ() + 0.5d, 8,
+                    0.5d, 0.5d, 0.5d, 0.5d
+                );
+                serverLevel.playSound(
+                    null,
+                    pos.getX() + 0.5d, pos.getY() + 0.5d, pos.getZ() + 0.5d,
+                    SoundEvents.BREEZE_SHOOT, SoundSource.PLAYERS,
+                    0.6f, 1.0f
+                );
             }
         }
     }
@@ -101,6 +126,19 @@ public class AerolitePickaxeItem extends PickaxeItem implements ProjectileItem, 
     public Projectile asProjectile(Level level, Position pos, ItemStack stack, Direction direction) {
         AerolitePickaxeItemEntity pickaxe = new AerolitePickaxeItemEntity(level, pos.x(), pos.y(), pos.z(), stack.copyWithCount(1));
         pickaxe.pickup = AbstractArrow.Pickup.ALLOWED;
+        if (level instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(
+                ParticleTypes.CLOUD,
+                pos.x() + 0.5d, pos.y() + 0.5d, pos.z() + 0.5d, 8,
+                0.5d, 0.5d, 0.5d, 0.5d
+            );
+            serverLevel.playSound(
+                null,
+                pos.x() + 0.5d, pos.y() + 0.5d, pos.z() + 0.5d,
+                SoundEvents.BREEZE_SHOOT, SoundSource.PLAYERS,
+                0.6f, 1.0f
+            );
+        }
         return pickaxe;
     }
 }

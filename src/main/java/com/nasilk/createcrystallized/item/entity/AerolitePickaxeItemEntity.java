@@ -1,13 +1,11 @@
 package com.nasilk.createcrystallized.item.entity;
 
-import com.nasilk.createcrystallized.CreateCrystallized;
 import com.nasilk.createcrystallized.block.ModBlocks;
 import com.nasilk.createcrystallized.block.custom.AerolitePickaxeBlock;
 import com.nasilk.createcrystallized.block.entity.AerolitePickaxeBlockEntity;
 import com.nasilk.createcrystallized.item.ModItemEntities;
 import com.nasilk.createcrystallized.item.ModItems;
 import com.nasilk.createcrystallized.item.custom.AerolitePickaxeItem;
-import com.nasilk.createcrystallized.util.helper.AerolitePickaxeRendererHelper;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.companion.math.JOMLConversion;
 import dev.ryanhcode.sable.sublevel.SubLevel;
@@ -50,12 +48,7 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
     }
 
 
-    // TICK
-    @Override
-    public void tick() {
-        super.tick();
-    }
-
+    // HIT
     @Override
     protected void onHit(HitResult result) {
         super.onHit(result);
@@ -69,44 +62,48 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         if (!(this.level() instanceof ServerLevel level)) return;
         this.setSoundEvent(this.getDefaultHitGroundSoundEvent()); // Don't use the arrow noise that the superclass forces here
 
-        // Get hit position and velocity
+        // Get hit position
         Vector3d hitPosition = JOMLConversion.toJOML(result.getLocation());
-        Vector3d hitVelocity = JOMLConversion.toJOML(this.getDeltaMovement());
-        SubLevel subLevel = Sable.HELPER.getContaining(level, hitPosition);
-        if (subLevel != null) subLevel.logicalPose().transformNormalInverse(hitVelocity);
 
-        // Get normal TODO Figure out why it shifts on sublevels
+        // Get local hit direction
+        Vector3d iePosition = JOMLConversion.toJOML(this.position());
+        SubLevel subLevel = Sable.HELPER.getContaining(level, result.getLocation());
+        if (subLevel != null) subLevel.logicalPose().transformPositionInverse(iePosition);
+        Vector3d hitDirection = new Vector3d(hitPosition).sub(iePosition);
+
+        // Get normal
         Direction face = result.getDirection();
-        Vector3d normal = AerolitePickaxeRendererHelper.getNormal(hitVelocity);
+        Vector3d normal = (hitDirection.lengthSquared() > 1e-7d) ?
+            hitDirection.normalize().negate() : // Opposite of hitDirection
+            JOMLConversion.toJOML(Vec3.atLowerCornerOf(face.getNormal())); // Default
 
         // Get relative attachment position
-        BlockPos position = result.getBlockPos().relative(face);
-        if (!level.isLoaded(position) || !level.getBlockState(position).canBeReplaced()) {
+        BlockPos bePosition = result.getBlockPos().relative(face);
+        if (!level.isLoaded(bePosition) || !level.getBlockState(bePosition).canBeReplaced()) {
             returnToSender();
             return;
         }
-        Vector3d relPosition = new Vector3d(hitPosition).sub(JOMLConversion.toJOML(Vec3.atLowerCornerOf(position)));
+        Vector3d beRelPosition = new Vector3d(hitPosition).sub(JOMLConversion.toJOML(Vec3.atLowerCornerOf(bePosition)));
 
         // Drop dat hoe (pickaxe)
         BlockState state = ModBlocks.AEROLITE_PICKAXE.get()
             .defaultBlockState()
             .setValue(AerolitePickaxeBlock.FACING, face);
-        if (!level.setBlock(position, state, Block.UPDATE_ALL)) {
+        if (!level.setBlock(bePosition, state, Block.UPDATE_ALL)) {
             returnToSender();
             return;
         }
 
         // Tell the entity he's the father
-        if (!(level.getBlockEntity(position) instanceof AerolitePickaxeBlockEntity be)) {
+        if (!(level.getBlockEntity(bePosition) instanceof AerolitePickaxeBlockEntity be)) {
             returnToSender();
             return;
         }
         be.setStack(this.getPickupItem());
-        be.setRelPosition(relPosition);
+        be.setRelPosition(beRelPosition);
         be.setNormal(normal);
-        be.setRoll(0.0f); // TODO Remove this
         be.setChanged();
-        level.sendBlockUpdated(position, state, state, Block.UPDATE_ALL);
+        level.sendBlockUpdated(bePosition, state, state, Block.UPDATE_ALL);
         this.discard();
     }
 
@@ -124,10 +121,17 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
     }
 
 
+    // RANGE
+    @Override
+    protected double getDefaultGravity() {
+        return 3.0d * super.getDefaultGravity();
+    }
+
+
     // SOUNDS
     @Override
     protected SoundEvent getDefaultHitGroundSoundEvent() {
-        return SoundEvents.ANVIL_HIT; // TODO Change this to return a pickaxe hit SoundEvent
+        return SoundEvents.ANVIL_HIT;
     }
 
 

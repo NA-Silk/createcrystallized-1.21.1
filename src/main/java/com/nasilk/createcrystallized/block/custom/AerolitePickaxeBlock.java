@@ -26,7 +26,6 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-// TODO Add drag
 public class AerolitePickaxeBlock extends DirectionalBlock implements IBE<AerolitePickaxeBlockEntity> {
     public static final MapCodec<PropulsiteThrusterBlock> CODEC = simpleCodec(PropulsiteThrusterBlock::new);
     public static final DirectionProperty FACING = BlockStateProperties.FACING;

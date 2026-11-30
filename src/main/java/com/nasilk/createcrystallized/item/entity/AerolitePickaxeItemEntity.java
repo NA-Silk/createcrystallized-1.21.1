@@ -6,6 +6,7 @@ import com.nasilk.createcrystallized.block.entity.AerolitePickaxeBlockEntity;
 import com.nasilk.createcrystallized.item.ModItemEntities;
 import com.nasilk.createcrystallized.item.ModItems;
 import com.nasilk.createcrystallized.item.custom.AerolitePickaxeItem;
+import com.nasilk.createcrystallized.util.helper.AdvancementHelper;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.companion.math.JOMLConversion;
 import dev.ryanhcode.sable.sublevel.SubLevel;
@@ -14,8 +15,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Phantom;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
@@ -47,20 +51,24 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         return ModItems.AEROLITE_PICKAXE.get().getDefaultInstance();
     }
 
-
-    // HIT
-    @Override
-    protected void onHit(HitResult result) {
-        super.onHit(result);
-        if (!(this.level() instanceof ServerLevel level)) return;
-        level.broadcastEntityEvent(this, (byte) 3); // Triggers handleEntityEvent() on client
-    }
-
+    // Block Hit
     @Override
     protected void onHitBlock(BlockHitResult result) {
-        //super.onHitBlock(result);
         if (!(this.level() instanceof ServerLevel level)) return;
-        this.setSoundEvent(this.getDefaultHitGroundSoundEvent()); // Don't use the arrow noise that the superclass forces here
+
+        level.broadcastEntityEvent(this, (byte) 3); // Triggers handleEntityEvent() on client
+
+        // On-hit sound
+        level.playSound(
+            null,
+            result.getLocation().x,
+            result.getLocation().y,
+            result.getLocation().z,
+            SoundEvents.MACE_SMASH_AIR,
+            SoundSource.BLOCKS,
+            0.6F,
+            2.0F
+        );
 
         // Get hit position
         Vector3d hitPosition = JOMLConversion.toJOML(result.getLocation());
@@ -107,10 +115,47 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         this.discard();
     }
 
+    // Entity Hit
     @Override
     protected void onHitEntity(EntityHitResult result) {
-        if (!this.level().isClientSide) result.getEntity().hurt(this.damageSources().thrown(this, this.getOwner()), 5.0f);
-        returnToSender();
+        if (!(this.level() instanceof ServerLevel level)) return; {
+
+            //Violence
+            result.getEntity().hurt(this.damageSources().thrown(this, this.getOwner()),
+                result.getEntity() instanceof Phantom ? 20.0f : 7.0f); //Additional Racism
+
+            // Handle Awarding "Break the ballet" Advancement
+            if (result.getEntity() instanceof Phantom && this.getOwner() instanceof Player player) {
+                AdvancementHelper.yoinkerSploinker(player, "break_the_ballot");
+            }
+
+            // S o u n d
+            level.playSound(
+                null,
+                result.getLocation().x,
+                result.getLocation().y,
+                result.getLocation().z,
+                SoundEvents.HEAVY_CORE_BREAK,
+                SoundSource.BLOCKS,
+                3.0F,
+                1.5F
+            );
+
+            // Damage Durability and Drop the ᕮ◉ ͜つ◉ᕭ
+            this.getPickupItem().hurtAndBreak(3, (ServerLevel) this.level(), null, item -> {});
+            // I ran out of fucking redbull at this part
+            this.level().addFreshEntity(
+                new ItemEntity(
+                    this.level(),
+                    this.getX(),
+                    this.getY(),
+                    this.getZ(),
+                    this.getPickupItem()
+                )
+            );
+            level.broadcastEntityEvent(this, (byte) 3); // Triggers handleEntityEvent() on client
+        }
+        this.discard();
     }
 
     private void returnToSender() {
@@ -120,20 +165,10 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         this.discard();
     }
 
-
     // RANGE
     @Override
-    protected double getDefaultGravity() {
-        return 3.0d * super.getDefaultGravity();
+    protected double getDefaultGravity() {return 4.0d * super.getDefaultGravity();
     }
-
-
-    // SOUNDS
-    @Override
-    protected SoundEvent getDefaultHitGroundSoundEvent() {
-        return SoundEvents.ANVIL_HIT;
-    }
-
 
     // PARTICLES
     /**

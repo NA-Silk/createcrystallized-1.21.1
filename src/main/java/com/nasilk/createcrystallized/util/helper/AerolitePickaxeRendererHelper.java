@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 import org.joml.Quaternionf;
 import org.joml.Vector3dc;
 import org.joml.Vector3f;
-
+//FIXME pickaxe orientation always tries to rotate ending up facing -Z north ish?????????????????????????????????
 public final class AerolitePickaxeRendererHelper {
     public static void render (
         ItemRenderer itemRenderer,
@@ -34,6 +34,8 @@ public final class AerolitePickaxeRendererHelper {
         // Apply rotation
         Quaternionf rotation = new Quaternionf();
         rotation.rotationTo(0.0f, 0.0f, 1.0f, normalF.x, normalF.y, normalF.z);
+        // Correct the item's default orientation when leaving the hand
+        rotation.rotateY((float) Math.toRadians(90));
 
         // Handle pose and render
         poseStack.pushPose();

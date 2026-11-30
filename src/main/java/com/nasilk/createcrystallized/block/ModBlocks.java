@@ -837,8 +837,7 @@ public final class ModBlocks {
             )
         )
     );
-
-    /// Exists to occupy the creative tab icon, unobtainable
+    /// Exists to occupy the creative tab icon, unobtainable without commands
     public static final BlockEntry<Block> CREATIVE_TAB_ICON = registerBlock(
         "creative_tab_icon", Block::new
     );

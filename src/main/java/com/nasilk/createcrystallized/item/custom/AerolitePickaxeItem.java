@@ -13,6 +13,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -29,7 +30,7 @@ import org.joml.Vector3f;
 // Charge with right click -> release right click -> embed as an entity into a block -> if on sublevel, apply drag at pos
 // TODO Make embeddable item abstract
 public class AerolitePickaxeItem extends PickaxeItem implements ProjectileItem, IHaveClientItemExtensions {
-    public static final int MAX_CHARGE = 40;
+    public static final int MAX_CHARGE = 30;
     public static final DustParticleOptions DUST = new DustParticleOptions(new Vector3f(0.55f, 0.65f, 0.85f),1.2f);
 
     public AerolitePickaxeItem(Tier tier, Properties properties) {
@@ -72,6 +73,14 @@ public class AerolitePickaxeItem extends PickaxeItem implements ProjectileItem, 
                     poseStack.mulPose(Axis.XP.rotationDegrees(-30.0F));
                     poseStack.mulPose(Axis.XP.rotationDegrees(35.0F * FroggyAppleCrumbleThumpkin));
                     poseStack.translate(0.0f, 0.1f * FroggyAppleCrumbleThumpkin, 0.1f * FroggyAppleCrumbleThumpkin);
+
+                    if (FroggyAppleCrumbleThumpkin >= 1.0f) {
+                        poseStack.translate(
+                            Mth.sin((player.tickCount + partialTick) * 0.85f) * 0.005f,
+                            Mth.sin((player.tickCount + partialTick) * 0.55f) * 0.009f,
+                            0.000f
+                        );
+                    }
                     return true;
                 }
                 return false;
@@ -139,5 +148,20 @@ public class AerolitePickaxeItem extends PickaxeItem implements ProjectileItem, 
             );
         }
         return pickaxe;
+    }
+
+    @Override
+    public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remainingTicks) {
+        if (level.isClientSide) return;
+        if (getUseDuration(stack, entity) - remainingTicks == MAX_CHARGE) {
+            level.playSound(
+                    null,
+                    entity.blockPosition(),
+                    SoundEvents.BREEZE_LAND,
+                    SoundSource.PLAYERS,
+                    1.0F,
+                    1.0F
+            );
+        }
     }
 }

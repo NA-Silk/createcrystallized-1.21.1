@@ -6,13 +6,14 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3d;
 
-public class AerolitePickaxeBlockEntity extends BlockEntity {
+public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable {
     private ItemStack stack = ItemStack.EMPTY;
     public ItemStack getStack() {
         return this.stack;
@@ -83,5 +84,9 @@ public class AerolitePickaxeBlockEntity extends BlockEntity {
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void clearContent() {this.stack = ItemStack.EMPTY;setChanged();
     }
 }

@@ -80,7 +80,7 @@ public abstract class EmbeddableItemEntity extends AbstractArrow {
         }
         be.setStack(this.getPickupItem());
         be.setRelPosition(beRelPosition);
-        be.setNormal(normal);
+        be.setDirection(normal);
         be.setChanged();
         level.sendBlockUpdated(bePosition, state, state, Block.UPDATE_ALL);
         this.discard();

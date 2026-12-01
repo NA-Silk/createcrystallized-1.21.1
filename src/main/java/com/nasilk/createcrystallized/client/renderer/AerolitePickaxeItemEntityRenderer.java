@@ -28,49 +28,55 @@ public class AerolitePickaxeItemEntityRenderer extends EntityRenderer<AerolitePi
         this.itemRenderer = context.getItemRenderer();
     }
 
-    // TODO Make this not super dumb
+    // TODO
     @Override
     public void render(
-            AerolitePickaxeItemEntity entity,
-            float entityYaw,
-            float partialTicks,
-            PoseStack poseStack,
-            MultiBufferSource buffer,
-            int packedLight
+        AerolitePickaxeItemEntity entity,
+        float entityYaw,
+        float partialTicks,
+        PoseStack poseStack,
+        MultiBufferSource buffer,
+        int packedLight
     ) {
-        Vector3d direction = entity.getPreviousVelocity()
-            .lerp(entity.getVelocity(), partialTicks)
-            .normalize();
+        // Assign world-up axis
+        Vector3f worldUp = new Vector3f(0, 1, 0);
 
+        // Safely lerp and normalize the pickaxe direction to get forward
+        Vector3d direction = new Vector3d(entity.getPreviousVelocity()).lerp(entity.getVelocity(), partialTicks);
+        if (direction.lengthSquared() > 1e-7d) direction.normalize();
+        else direction.set(worldUp);
         Vector3f forward = new Vector3f((float) direction.x(), (float) direction.y(), (float) direction.z());
+
+        // Compute forward rotation from local-up (alignment quaternion)
         Quaternionf rotation = new Quaternionf().rotationTo(new Vector3f(0, 1, 0), forward);
-        Vector3f currentUp = new Vector3f(1, 0, 0).rotate(rotation);
-        Vector3f desiredUp = new Vector3f(0, 1, 0);
-        if (Math.abs(desiredUp.dot(forward)) > 0.999f) desiredUp.set(1, 0, 0); // The price is right ahh number
 
-        rotation.premul(new Quaternionf().rotationAxis(
-            (float) Math.atan2(
-                forward.dot(new Vector3f(currentUp).cross(desiredUp)),
-                currentUp.dot(desiredUp)
-            ),
-            forward
-        ));
+        // Compute current roll (perpendicular to forward, should point up)
+        Vector3f currentRoll = new Vector3f(1, 0, 0).rotate(rotation);
+        if (Math.abs(worldUp.dot(forward)) > 0.999f) worldUp.set(1, 0, 0); // The price is right ahh number TODO Why?
 
+        // Compute angle between current roll and world-up (desired roll)
+        float rollOffset = (float) Math.atan2(
+            forward.dot(new Vector3f(currentRoll).cross(worldUp)),
+            currentRoll.dot(worldUp)
+        );
+
+        // Combine roll quaternion and alignment quaternion
+        rotation.premul(new Quaternionf().rotationAxis(rollOffset, forward));
+
+        // Render with rotations
         poseStack.pushPose();
         poseStack.mulPose(rotation);
         poseStack.mulPose(Axis.ZP.rotationDegrees(-70.0f));
-
         itemRenderer.renderStatic(
-                entity.getPickupItemStackOrigin(),
-                ItemDisplayContext.NONE,
-                packedLight,
-                OverlayTexture.NO_OVERLAY,
-                poseStack,
-                buffer,
-                entity.level(),
-                entity.getId()
+            entity.getPickupItemStackOrigin(),
+            ItemDisplayContext.NONE,
+            packedLight,
+            OverlayTexture.NO_OVERLAY,
+            poseStack,
+            buffer,
+            entity.level(),
+            entity.getId()
         );
-
         poseStack.popPose();
     }
 }

@@ -94,13 +94,12 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         Vector3d iePosition = JOMLConversion.toJOML(this.position());
         SubLevel subLevel = Sable.HELPER.getContaining(level, result.getLocation());
         if (subLevel != null) subLevel.logicalPose().transformPositionInverse(iePosition);
-        Vector3d hitDirection = new Vector3d(hitPosition).sub(iePosition);
+        Vector3d direction = new Vector3d(hitPosition).sub(iePosition);
 
-        // Get normal
+        // Get normalized direction
         Direction face = result.getDirection();
-        Vector3d normal = (hitDirection.lengthSquared() > 1e-7d) ?
-            hitDirection.normalize() : // Normalized hitDirection
-            JOMLConversion.atLowerCornerOf(face.getNormal()); // Default
+        if (direction.lengthSquared() > 1e-7d) direction.normalize(); // Normalized hitDirection
+        else direction.set(-face.getStepX(), -face.getStepY(), -face.getStepZ()); // Default
 
         // Get relative attachment position
         BlockPos bePosition = result.getBlockPos().relative(face);
@@ -108,7 +107,7 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
             this.drop();
             return;
         }
-        Vector3d beRelPosition = new Vector3d(hitPosition).sub(JOMLConversion.atLowerCornerOf(bePosition));
+        Vector3d relPosition = new Vector3d(hitPosition).sub(JOMLConversion.atLowerCornerOf(bePosition));
 
         // Drop dat hoe (pickaxe)
         BlockState state = ModBlocks.AEROLITE_PICKAXE.get()
@@ -125,8 +124,8 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
             return;
         }
         be.setStack(this.getPickupItem());
-        be.setRelPosition(beRelPosition);
-        be.setNormal(normal);
+        be.setRelPosition(relPosition);
+        be.setDirection(direction);
         be.setChanged();
         level.sendBlockUpdated(bePosition, state, state, Block.UPDATE_ALL);
         this.discard();

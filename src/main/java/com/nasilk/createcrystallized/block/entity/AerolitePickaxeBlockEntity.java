@@ -38,12 +38,12 @@ public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable
         this.setChanged();
     }
 
-    private final Vector3d normal = new Vector3d();
-    public Vector3d getNormal() {
-        return this.normal;
+    private final Vector3d direction = new Vector3d();
+    public Vector3d getDirection() {
+        return this.direction;
     }
-    public void setNormal(Vector3d normal) {
-        this.normal.set(normal);
+    public void setDirection(Vector3d direction) {
+        this.direction.set(direction);
         this.setChanged();
     }
 
@@ -61,9 +61,9 @@ public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable
         tag.putDouble("RelPositionX", this.relPosition.x);
         tag.putDouble("RelPositionY", this.relPosition.y);
         tag.putDouble("RelPositionZ", this.relPosition.z);
-        tag.putDouble("NormalX", this.normal.x);
-        tag.putDouble("NormalY", this.normal.y);
-        tag.putDouble("NormalZ", this.normal.z);
+        tag.putDouble("DirectionX", this.direction.x);
+        tag.putDouble("DirectionY", this.direction.y);
+        tag.putDouble("DirectionZ", this.direction.z);
     }
 
     @Override
@@ -74,12 +74,10 @@ public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable
             ItemStack.EMPTY;
         if (tag.contains("RelPositionX") && tag.contains("RelPositionY") && tag.contains("RelPositionZ")) {
             this.relPosition.set(tag.getDouble("RelPositionX"), tag.getDouble("RelPositionY"), tag.getDouble("RelPositionZ"));
-        }
-        else this.relPosition.set(0.5d, 0.5d, 0.5d);
-        if (tag.contains("NormalX") && tag.contains("NormalY") && tag.contains("NormalZ")) {
-            this.normal.set(tag.getDouble("NormalX"), tag.getDouble("NormalY"), tag.getDouble("NormalZ"));
-        }
-        else this.normal.set(0.0d, 0.0d, 1.0d);
+        } else this.relPosition.set(0.5d, 0.5d, 0.5d);
+        if (tag.contains("DirectionX") && tag.contains("DirectionY") && tag.contains("DirectionZ")) {
+            this.direction.set(tag.getDouble("DirectionX"), tag.getDouble("DirectionY"), tag.getDouble("DirectionZ"));
+        } else this.direction.set(0.0d, 0.0d, 1.0d);
     }
 
     @Override

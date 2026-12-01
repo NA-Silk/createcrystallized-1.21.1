@@ -8,6 +8,7 @@ import com.simibubi.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -100,6 +102,17 @@ public class AerolitePickaxeBlock extends DirectionalBlock implements IBE<Aeroli
             if (!stack.isEmpty()) Block.popResource(level, pos, stack);
         }
         return super.playerWillDestroy(level, pos, state, player);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (level.getBlockEntity(pos) instanceof AerolitePickaxeBlockEntity be) {
+            ItemStack stack = be.popStack();
+            if (!stack.isEmpty() && !player.addItem(stack)) Block.popResource(level, pos, stack);
+            level.destroyBlock(pos, false);
+        }
+        return InteractionResult.CONSUME;
     }
 
     @Override

@@ -8,6 +8,7 @@ import net.neoforged.neoforge.fluids.FluidInteractionRegistry;
 import net.neoforged.neoforge.fluids.FluidType;
 
 // TODO Register actual interactions V2
+@SuppressWarnings("unused")
 public final class ModFluidInteractions {
     public static void register() {
         // Lava -> Void Sea Slurry: source VSS -> End Stone, flowing VSS -> Air

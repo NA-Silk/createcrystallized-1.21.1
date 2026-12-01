@@ -28,7 +28,6 @@ import org.joml.Vector3f;
 
 // Charge with right click -> release right click -> embed as an entity into a block -> if on sublevel, apply drag at pos
 // TODO Make embeddable item abstract
-// TODO Right click with empty hand to pick up, return to inventory directly (or not, like is this really necessary?)
 public class AerolitePickaxeItem extends PickaxeItem implements ProjectileItem, IHaveClientItemExtensions {
     public static final int MAX_CHARGE = 40;
     public static final DustParticleOptions DUST = new DustParticleOptions(new Vector3f(0.55f, 0.65f, 0.85f),1.2f);
@@ -96,8 +95,8 @@ public class AerolitePickaxeItem extends PickaxeItem implements ProjectileItem, 
 
             // Create entity
             AerolitePickaxeItemEntity pickaxe = new AerolitePickaxeItemEntity(level, player, heldStack.copyWithCount(1));
-            pickaxe.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0f, 1.25f, 0.75f);
-            pickaxe.pickup = AbstractArrow.Pickup.ALLOWED;
+            pickaxe.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0f, 1.0f, 0.5f);
+            pickaxe.pickup = AbstractArrow.Pickup.DISALLOWED;
 
             // Play effects
             if (level.addFreshEntity(pickaxe)) {
@@ -125,7 +124,7 @@ public class AerolitePickaxeItem extends PickaxeItem implements ProjectileItem, 
     @Override
     public Projectile asProjectile(Level level, Position pos, ItemStack stack, Direction direction) {
         AerolitePickaxeItemEntity pickaxe = new AerolitePickaxeItemEntity(level, pos.x(), pos.y(), pos.z(), stack.copyWithCount(1));
-        pickaxe.pickup = AbstractArrow.Pickup.ALLOWED;
+        pickaxe.pickup = AbstractArrow.Pickup.DISALLOWED;
         if (level instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(
                 ParticleTypes.CLOUD,

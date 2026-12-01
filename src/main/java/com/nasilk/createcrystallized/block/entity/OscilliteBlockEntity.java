@@ -45,7 +45,6 @@ public class OscilliteBlockEntity extends BlockEntity {
         // : K_d = rotational dampening strength (derivative), d = damping ratio [for critical damping, d = 1]
         K_p = NATURAL_FREQUENCY * NATURAL_FREQUENCY;
         K_d = 2.0d * DAMPING_RATIO * NATURAL_FREQUENCY;
-
     }
 
     // Cache

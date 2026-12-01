@@ -13,7 +13,6 @@ import dev.ryanhcode.sable.sublevel.SubLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
@@ -33,7 +32,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
 
 public class AerolitePickaxeItemEntity extends AbstractArrow {
-    // CONSTRUCTORS
+    /// CONSTRUCTORS
     public AerolitePickaxeItemEntity(EntityType<AerolitePickaxeItemEntity> type, Level level) {
         super(type, level);
     }
@@ -51,27 +50,45 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         return ModItems.AEROLITE_PICKAXE.get().getDefaultInstance();
     }
 
-    // Block Hit
+
+    /// HIT
+    @Override
+    protected void onHit(HitResult result) {
+        super.onHit(result);
+        if (!(this.level() instanceof ServerLevel level)) return;
+        level.broadcastEntityEvent(this, (byte) 3); // Triggers handleEntityEvent() on client
+    }
+
+    // Drop the ᕮ◉ ͜つ◉ᕭ
+    private void drop() {
+        // this.getPickupItem().hurtAndBreak(3, (ServerLevel) this.level(), null, item -> {}); // We already do this in the item class
+        // I ran out of fucking redbull at this part
+        this.level().addFreshEntity(
+            new ItemEntity(
+                this.level(),
+                this.getX(), this.getY(), this.getZ(),
+                this.getPickupItem()
+            )
+        );
+        this.discard();
+    }
+
+
+    /// BLOCK HIT
     @Override
     protected void onHitBlock(BlockHitResult result) {
         if (!(this.level() instanceof ServerLevel level)) return;
 
-        level.broadcastEntityEvent(this, (byte) 3); // Triggers handleEntityEvent() on client
+        // Get hit position
+        Vector3d hitPosition = JOMLConversion.toJOML(result.getLocation());
 
         // On-hit sound
         level.playSound(
             null,
-            result.getLocation().x,
-            result.getLocation().y,
-            result.getLocation().z,
-            SoundEvents.MACE_SMASH_AIR,
-            SoundSource.BLOCKS,
-            0.6F,
-            2.0F
+            hitPosition.x, hitPosition.y, hitPosition.z,
+            SoundEvents.MACE_SMASH_AIR, SoundSource.BLOCKS,
+            0.6f, 2.0f
         );
-
-        // Get hit position
-        Vector3d hitPosition = JOMLConversion.toJOML(result.getLocation());
 
         // Get local hit direction
         Vector3d iePosition = JOMLConversion.toJOML(this.position());
@@ -82,29 +99,29 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         // Get normal
         Direction face = result.getDirection();
         Vector3d normal = (hitDirection.lengthSquared() > 1e-7d) ?
-            hitDirection.normalize().negate() : // Opposite of hitDirection
-            JOMLConversion.toJOML(Vec3.atLowerCornerOf(face.getNormal())); // Default
+            hitDirection.normalize() : // Normalized hitDirection
+            JOMLConversion.atLowerCornerOf(face.getNormal()); // Default
 
         // Get relative attachment position
         BlockPos bePosition = result.getBlockPos().relative(face);
         if (!level.isLoaded(bePosition) || !level.getBlockState(bePosition).canBeReplaced()) {
-            returnToSender();
+            this.drop();
             return;
         }
-        Vector3d beRelPosition = new Vector3d(hitPosition).sub(JOMLConversion.toJOML(Vec3.atLowerCornerOf(bePosition)));
+        Vector3d beRelPosition = new Vector3d(hitPosition).sub(JOMLConversion.atLowerCornerOf(bePosition));
 
         // Drop dat hoe (pickaxe)
         BlockState state = ModBlocks.AEROLITE_PICKAXE.get()
             .defaultBlockState()
             .setValue(AerolitePickaxeBlock.FACING, face);
         if (!level.setBlock(bePosition, state, Block.UPDATE_ALL)) {
-            returnToSender();
+            this.drop();
             return;
         }
 
         // Tell the entity he's the father
         if (!(level.getBlockEntity(bePosition) instanceof AerolitePickaxeBlockEntity be)) {
-            returnToSender();
+            this.drop();
             return;
         }
         be.setStack(this.getPickupItem());
@@ -115,75 +132,66 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         this.discard();
     }
 
-    // Entity Hit
+
+    /// ENTITY HIT
     @Override
     protected void onHitEntity(EntityHitResult result) {
-        if (!(this.level() instanceof ServerLevel level)) return; {
+        if (!(this.level() instanceof ServerLevel level)) return;
 
-            //Violence
-            result.getEntity().hurt(this.damageSources().thrown(this, this.getOwner()),
-                result.getEntity() instanceof Phantom ? 20.0f : 7.0f); //Additional Racism
+        // Violence
+        boolean isPhantom = result.getEntity() instanceof Phantom;
+        result.getEntity().hurt(
+            this.damageSources().thrown(this, this.getOwner()),
+            isPhantom ? 20.0f : 7.0f //Additional Racism
+        );
 
-            // Handle Awarding "Break the ballet" Advancement
-            if (result.getEntity() instanceof Phantom && this.getOwner() instanceof Player player) {
-                AdvancementHelper.yoinkerSploinker(player, "break_the_ballot");
-            }
-
-            // Literally the dumbest line of code I have ever written.
-            level.playSound(
-                null,
-                result.getLocation().x,
-                result.getLocation().y,
-                result.getLocation().z,
-                result.getEntity() instanceof Phantom ? SoundEvents.ANVIL_LAND : SoundEvents.HEAVY_CORE_BREAK,
-                SoundSource.BLOCKS,
-                result.getEntity() instanceof Phantom ? 3.0F : 1.0F,
-                result.getEntity() instanceof Phantom ? 0.1F : 1.0F
-            );
-
-            // Damage Durability and Drop the ᕮ◉ ͜つ◉ᕭ
-            this.getPickupItem().hurtAndBreak(3, (ServerLevel) this.level(), null, item -> {});
-            // I ran out of fucking redbull at this part
-            this.level().addFreshEntity(
-                new ItemEntity(
-                    this.level(),
-                    this.getX(),
-                    this.getY(),
-                    this.getZ(),
-                    this.getPickupItem()
-                )
-            );
-            level.broadcastEntityEvent(this, (byte) 3); // Triggers handleEntityEvent() on client
+        // Handle awarding "Break the Ballot" advancement
+        if (isPhantom && this.getOwner() instanceof Player player) {
+            AdvancementHelper.yoinkerSploinker(player, "break_the_ballot");
         }
-        this.discard();
+
+        // Literally the dumbest line of code I have ever written
+        Vec3 hitPosition = result.getLocation();
+        level.playSound(
+            null,
+            hitPosition.x, hitPosition.y, hitPosition.z,
+            isPhantom ? SoundEvents.ANVIL_LAND : SoundEvents.HEAVY_CORE_BREAK, SoundSource.BLOCKS,
+            isPhantom ? 3.0f                   : 1.0f, // Funny volume
+            isPhantom ? 0.1f                   : 1.0f  // Funny pitch
+        );
+
+        // Cease
+        this.drop();
     }
 
-    private void returnToSender() {
-        if (!(this.getOwner() instanceof Player player)) return;
-        player.getInventory().add(this.getPickupItem());
-        player.getCooldowns().addCooldown(this.getPickupItem().getItem(), AerolitePickaxeItem.MAX_CHARGE / 2);
-        this.discard();
+
+    /// RENDERING
+    // Having to reinvent interpolated because Sable has one tiny lil baby lil stupid bug in it
+    private Vector3d SMOOTH;
+    public Vector3d getPreviousVelocity() {
+        return SMOOTH != null ? SMOOTH : this.getVelocity();
     }
 
-    //Having to reinvent interpolated because Sable has one tiny lil baby lil stupid bug in it
-    private Vec3 SMOOTH;
-    public Vec3 getPreviousVelocity() {
-    return SMOOTH != null ? SMOOTH : getDeltaMovement();}
+    public Vector3d getVelocity() {
+        return JOMLConversion.toJOML(this.getDeltaMovement());
+    }
 
-    // Used with the above for the thrown item rendering to look S m o o t h
+    // Used with the above for the thrown item rendering to look s m o o t h
     @Override
     public void tick() {
-        if (this.level().isClientSide) {
-        SMOOTH = this.getDeltaMovement();}
+        if (this.level().isClientSide) SMOOTH = this.getVelocity();
         super.tick();
     }
 
-    // RANGE
+
+    /// RANGE
     @Override
-    protected double getDefaultGravity() {return 4.0d * super.getDefaultGravity();
+    protected double getDefaultGravity() {
+        return 4.0d * super.getDefaultGravity();
     }
 
-    // PARTICLES
+
+    /// PARTICLES
     /**
      * Handles a client entity event received from a {@link net.minecraft.network.protocol.game.ClientboundEntityEventPacket}.
      */

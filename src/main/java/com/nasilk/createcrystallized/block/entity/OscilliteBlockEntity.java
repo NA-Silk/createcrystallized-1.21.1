@@ -5,6 +5,7 @@ import com.nasilk.createcrystallized.config.view.server.block.OscilliteConfig;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle;
 import dev.ryanhcode.sable.api.physics.mass.MassData;
+import dev.ryanhcode.sable.companion.math.JOMLConversion;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -12,12 +13,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3d;
-import org.joml.Vector3dc;
 
 // TODO Tune gyroscope2 variables, then remove gyroscope1
 public class OscilliteBlockEntity extends BlockEntity {
     // Constants
-    private static final Vector3dc ZERO_VECTOR = new Vector3d(0.0d, 0.0d, 0.0d); // Read-only reference
     private static final double PHYSICS_DT = 1.0d / 20.0d;
     //private static final double TORQUE_SCALE = 0.76d; // This value PERFECTLY holds 4kpg on a swivel without tipping
     //private static final double DAMPING_SCALE = 0.96d;
@@ -122,7 +121,7 @@ public class OscilliteBlockEntity extends BlockEntity {
         cache.impulse.fma(-DAMPING_SCALE, cache.angularVelocity);
 
         // Apply rotation
-        handle.addLinearAndAngularVelocity(ZERO_VECTOR, cache.impulse);
+        handle.addLinearAndAngularVelocity(JOMLConversion.ZERO, cache.impulse);
     }
 
     /// Gyro Function 2 *new*

@@ -20,12 +20,12 @@ public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable
     }
     public void setStack(ItemStack stack) {
         this.stack = stack.copy();
-        setChanged();
+        this.setChanged();
     }
     public ItemStack popStack() {
         ItemStack result = this.stack.copy();
         this.stack = ItemStack.EMPTY;
-        setChanged();
+        this.setChanged();
         return result;
     }
 
@@ -35,6 +35,7 @@ public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable
     }
     public void setRelPosition(Vector3d relPosition) {
         this.relPosition.set(relPosition);
+        this.setChanged();
     }
 
     private final Vector3d normal = new Vector3d();
@@ -43,6 +44,7 @@ public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable
     }
     public void setNormal(Vector3d normal) {
         this.normal.set(normal);
+        this.setChanged();
     }
 
 
@@ -70,8 +72,14 @@ public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable
         this.stack = tag.contains("Stack") ?
             ItemStack.parse(registries, tag.getCompound("Stack")).orElse(ItemStack.EMPTY) :
             ItemStack.EMPTY;
-        this.relPosition.set(tag.getDouble("RelPositionX"), tag.getDouble("RelPositionY"), tag.getDouble("RelPositionZ"));
-        this.normal.set(tag.getDouble("NormalX"), tag.getDouble("NormalY"), tag.getDouble("NormalZ"));
+        if (tag.contains("RelPositionX") && tag.contains("RelPositionY") && tag.contains("RelPositionZ")) {
+            this.relPosition.set(tag.getDouble("RelPositionX"), tag.getDouble("RelPositionY"), tag.getDouble("RelPositionZ"));
+        }
+        else this.relPosition.set(0.5d, 0.5d, 0.5d);
+        if (tag.contains("NormalX") && tag.contains("NormalY") && tag.contains("NormalZ")) {
+            this.normal.set(tag.getDouble("NormalX"), tag.getDouble("NormalY"), tag.getDouble("NormalZ"));
+        }
+        else this.normal.set(0.0d, 0.0d, 1.0d);
     }
 
     @Override
@@ -87,6 +95,8 @@ public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable
     }
 
     @Override
-    public void clearContent() {this.stack = ItemStack.EMPTY;setChanged();
+    public void clearContent() {
+        this.stack = ItemStack.EMPTY;
+        this.setChanged();
     }
 }

@@ -11,6 +11,7 @@ import dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle;
 import dev.ryanhcode.sable.api.sublevel.ServerSubLevelContainer;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.companion.math.BoundingBox3d;
+import dev.ryanhcode.sable.companion.math.JOMLConversion;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -27,7 +28,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3d;
-import org.joml.Vector3dc;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -50,7 +50,6 @@ public class DensiteWellEntity extends BlockEntity implements IHaveGoggleInforma
     private static final double DAMPEN_RADIUS = 2.0d;
     private static final double DAMPEN_RADIUS_SQUARED = DAMPEN_RADIUS * DAMPEN_RADIUS;
     private static final double DAMPEN_SCALE = 0.2d;
-    private static final Vector3dc ZERO_VECTOR = new Vector3d(0.0d, 0.0d, 0.0d); // Read-only reference
 
     // Particle constants
     private static final int PULL_PARTICLE_TICK_RATE = 30;
@@ -256,7 +255,7 @@ public class DensiteWellEntity extends BlockEntity implements IHaveGoggleInforma
                 // Apply dampening when within well radius
                 handle.getLinearVelocity(cache.currentLinearVelocity);
                 cache.currentLinearVelocity.mul(-DAMPEN_SCALE);
-                handle.addLinearAndAngularVelocity(cache.currentLinearVelocity, ZERO_VECTOR);
+                handle.addLinearAndAngularVelocity(cache.currentLinearVelocity, JOMLConversion.ZERO);
 
                 // Handle reduced pull impulse: F = fieldStrength * distance / RADIUS^2
                 cache.impulseVelocity.mul(fieldStrength / DAMPEN_RADIUS_SQUARED);

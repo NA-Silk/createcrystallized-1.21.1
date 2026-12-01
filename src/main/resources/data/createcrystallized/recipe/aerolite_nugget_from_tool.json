@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.5,
+  "ingredient": {
+    "tag": "createcrystallized:aerolite_tools"
+  },
+  "result": {
+    "id": "createcrystallized:aerolite_nugget"
+  }
+}

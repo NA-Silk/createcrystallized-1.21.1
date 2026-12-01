@@ -129,16 +129,16 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
                 AdvancementHelper.yoinkerSploinker(player, "break_the_ballot");
             }
 
-            // S o u n d
+            // Literally the dumbest line of code I have ever written.
             level.playSound(
                 null,
                 result.getLocation().x,
                 result.getLocation().y,
                 result.getLocation().z,
-                SoundEvents.HEAVY_CORE_BREAK,
+                result.getEntity() instanceof Phantom ? SoundEvents.ANVIL_LAND : SoundEvents.HEAVY_CORE_BREAK,
                 SoundSource.BLOCKS,
-                3.0F,
-                1.5F
+                result.getEntity() instanceof Phantom ? 3.0F : 1.0F,
+                result.getEntity() instanceof Phantom ? 0.1F : 1.0F
             );
 
             // Damage Durability and Drop the ᕮ◉ ͜つ◉ᕭ
@@ -163,6 +163,19 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         player.getInventory().add(this.getPickupItem());
         player.getCooldowns().addCooldown(this.getPickupItem().getItem(), AerolitePickaxeItem.MAX_CHARGE / 2);
         this.discard();
+    }
+
+    //Having to reinvent interpolated because Sable has one tiny lil baby lil stupid bug in it
+    private Vec3 SMOOTH;
+    public Vec3 getPreviousVelocity() {
+    return SMOOTH != null ? SMOOTH : getDeltaMovement();}
+
+    // Used with the above for the thrown item rendering to look S m o o t h
+    @Override
+    public void tick() {
+        if (this.level().isClientSide) {
+        SMOOTH = this.getDeltaMovement();}
+        super.tick();
     }
 
     // RANGE

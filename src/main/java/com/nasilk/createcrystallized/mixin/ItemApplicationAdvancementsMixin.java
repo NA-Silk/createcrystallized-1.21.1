@@ -14,14 +14,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ItemApplicationAdvancementsMixin {
     @Inject(method = "awardAdvancements", at = @At("HEAD"))
     private static void awardAdvancementsMixin(Player player, BlockState placed, CallbackInfo ci) {
-        // ADD ADVANCEMENTS HERE
+
         if (ModBlocks.CHORA_CASING.has(placed))
             AdvancementHelper.yoinkerSploinker(player, "the_chora_age");
 
-        if (ModBlocks.ENCASED_DENSITE_BLOCK.has(placed) ||
-            ModBlocks.ENCASED_PROPULSITE_BLOCK.has(placed) ||
-            ModBlocks.ENCASED_OSCILLITE_BLOCK.has(placed) ||
-            ModBlocks.ENCASED_LEVITITE_BLOCK.has(placed)
+        if (ModBlocks.ENCASED_DENSITE_BLOCK.has(placed) || // or
+            ModBlocks.ENCASED_PROPULSITE_BLOCK.has(placed) || // o r
+            ModBlocks.ENCASED_OSCILLITE_BLOCK.has(placed) || // 𝓸𝓻
+            ModBlocks.ENCASED_LEVITITE_BLOCK.has(placed) || // 𝖔𝖗
+            ModBlocks.ENCASED_UMBER_DENSITE_BLOCK.has(placed) || // ₒᵣ
+            ModBlocks.ENCASED_LAVENDER_PROPULSITE_BLOCK.has(placed) || //🅾🆁
+            ModBlocks.ENCASED_AMBER_OSCILLITE_BLOCK.has(placed) || // ㄖ尺
+            ModBlocks.ENCASED_PEARLESCENT_LEVITITE_BLOCK.has(placed)
         ) AdvancementHelper.yoinkerSploinker(player, "handle_with_care");
     }
 }

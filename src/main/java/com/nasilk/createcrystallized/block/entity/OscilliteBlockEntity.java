@@ -18,10 +18,6 @@ import org.joml.Vector3d;
 public class OscilliteBlockEntity extends BlockEntity {
     // Constants
     private static final double PHYSICS_DT = 1.0d / 20.0d;
-    //private static final double TORQUE_SCALE = 0.76d; // This value PERFECTLY holds 4kpg on a swivel without tipping
-    //private static final double DAMPING_SCALE = 0.96d;
-    //private static final double NATURAL_FREQUENCY = 3.0d;
-    //private static final double DAMPING_RATIO = 1.0d;
 
     // Config constants (called from config on load & reload)
     private static int GYRO_FUNCTION;

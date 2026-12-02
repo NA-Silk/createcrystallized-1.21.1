@@ -115,17 +115,17 @@
 
   "item.createcrystallized.aerolite_hoe.tooltip.summary": "Charge up a mighty _Simulated Contraption assembling_ slam!",
   "item.createcrystallized.aerolite_hoe.tooltip.condition1": "Release R-Click after holding for a short time",
-  "item.createcrystallized.aerolite_hoe.tooltip.behaviour1": "Bonk the block you're looking at into a _Simulated Contraption_, accounting for _Honey Glue_",
+  "item.createcrystallized.aerolite_hoe.tooltip.behaviour1": "Bonk the block you're looking at into a _Simulated Contraption_, accounting for _Honey Glue_.",
 
   "item.createcrystallized.aerolite_axe.tooltip.summary": "Allows you to fell _entire trees_ in one go!... sorta.",
   "item.createcrystallized.aerolite_axe.tooltip.condition1": "When chopping trees",
-  "item.createcrystallized.aerolite_axe.tooltip.behaviour1": "Converts the _entire tree_ into a Simulated Contraption.",
+  "item.createcrystallized.aerolite_axe.tooltip.behaviour1": "Converts the _entire tree_ into a Simulated Contraption... who wouldn't want that?.",
 
-  "item.createcrystallized.aerolite_pickaxe.tooltip.summary": "Charge up a slam that _heavily impaires_ the movement of Simulated Contraptions.",
+  "item.createcrystallized.aerolite_pickaxe.tooltip.summary": "Charge up a thrown pickaxe that _heavily impaires_ the movement of Simulated Contraptions.",
   "item.createcrystallized.aerolite_pickaxe.tooltip.condition1": "Release R-Click after holding for a short time",
-  "item.createcrystallized.aerolite_pickaxe.tooltip.behaviour1": "Embed the pickaxe into a Simulated Contraption and apply _heavy drag_ until manually removed with a right click.",
+  "item.createcrystallized.aerolite_pickaxe.tooltip.behaviour1": "Toss a low-velocity pickaxe into a Simulated Contraption and apply _heavy drag_ to it until manually removed.",
 
-  "item.createcrystallized.aerolite_shovel.tooltip.summary": "Allows you to _Paddle_ through the air while aboard your Simulated Contraptions.",
+  "item.createcrystallized.aerolite_shovel.tooltip.summary": "Allows you to _paddle_ through the air while aboard your Simulated Contraptions.",
   "item.createcrystallized.aerolite_shovel.tooltip.condition1": "L-Click while on Simulated Contraption",
   "item.createcrystallized.aerolite_shovel.tooltip.behaviour1": "_Pushes_ Contraption in the _opposite direction_.",
   "item.createcrystallized.aerolite_shovel.tooltip.condition2": "On heavy craft",
@@ -162,6 +162,8 @@
   "block.createcrystallized.amber_oscillite_block.tooltip.summary": "Ponders WIP! this description is temporary.",
   "block.createcrystallized.amber_oscillite_block.tooltip.condition1": "When Placed on Simulated Contraptions",
   "block.createcrystallized.amber_oscillite_block.tooltip.behaviour1": "_stabilizes_ contraptions by trying to normalize them to _90° rotations_.",
+
+
   "createcrystallized.amber_oscillite_block.goggles_tooltip.0": "§3 Normalizing §8(90°)",
 
   "item.createcrystallized.densite_core.tooltip.summary": "A heavily compressed cube of Densite.",
@@ -188,7 +190,7 @@
   "block.createcrystallized.oscillite_cannon.tooltip.condition2": "After arming",
   "block.createcrystallized.oscillite_cannon.tooltip.behaviour2": "Redstone input discharges the cannon. Must cool down _without redstone power_ after firing.",
 
-  "block.createcrystallized.propulsite_thruster.tooltip.summary": "Powerful burst of propulsion with the power of crystals.",
+  "block.createcrystallized.propulsite_thruster.tooltip.summary": "Generates powerful _bursts of propulsion_ with the power of crystals.",
   "block.createcrystallized.propulsite_thruster.tooltip.condition1": "When at high velocity",
   "block.createcrystallized.propulsite_thruster.tooltip.behaviour1": "Begins to charge, _loses charge_ when not moving fast enough.",
   "block.createcrystallized.propulsite_thruster.tooltip.condition2": "After charging",

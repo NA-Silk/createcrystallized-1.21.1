@@ -155,12 +155,12 @@ public class AerolitePickaxeItem extends PickaxeItem implements ProjectileItem, 
         if (level.isClientSide) return;
         if (getUseDuration(stack, entity) - remainingTicks == MAX_CHARGE) {
             level.playSound(
-                    null,
-                    entity.blockPosition(),
-                    SoundEvents.BREEZE_LAND,
-                    SoundSource.PLAYERS,
-                    1.0F,
-                    1.0F
+                null,
+                entity.blockPosition(),
+                SoundEvents.BREEZE_LAND,
+                SoundSource.PLAYERS,
+                1.0F,
+                1.0F
             );
         }
     }

@@ -28,7 +28,6 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import org.joml.Vector3f;
 
 // Charge with right click -> release right click -> embed as an entity into a block -> if on sublevel, apply drag at pos
-// TODO Make embeddable item abstract
 public class AerolitePickaxeItem extends PickaxeItem implements ProjectileItem, IHaveClientItemExtensions {
     public static final int MAX_CHARGE = 30;
     public static final DustParticleOptions DUST = new DustParticleOptions(new Vector3f(0.55f, 0.65f, 0.85f),1.2f);

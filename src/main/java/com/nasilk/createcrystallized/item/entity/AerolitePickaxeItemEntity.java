@@ -103,31 +103,39 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         Vec3 projectileDirection = hitPosition.subtract(projectilePosition); // Local (relative) direction
         localUp.normalize();
 
-        // Get normalized direction
-        Direction face = result.getDirection(); // Local (relative) direction
-        Vector3f direction = (projectileDirection.lengthSqr() > 1e-7d) ?
-            projectileDirection.toVector3f().normalize() : // Normalized projectileDirection
-            face.step().negate(); // Default
-
-        // Get relative placement position
-        BlockPos bePosition = result.getBlockPos().relative(face); // Global placement position
-        if (!level.isLoaded(bePosition) || !level.getBlockState(bePosition).canBeReplaced()) {
+        // Get and validate face
+        Direction face = result.getDirection();
+        BlockPos supportPos = result.getBlockPos();
+        BlockState supportState = level.getBlockState(supportPos);
+        if (!supportState.isFaceSturdy(level, supportPos, face)) {
             this.drop();
             return;
         }
-        Vector3f position = hitPosition.subtract(bePosition.getX(), bePosition.getY(), bePosition.getZ()).toVector3f(); // Local (relative) placement position
+
+        // Get normalized direction
+        Vector3f direction = (projectileDirection.lengthSqr() > 1e-7d) ? // Local (relative) direction
+            projectileDirection.toVector3f().normalize() : // Normalized projectileDirection
+            face.step().negate(); // Default
+
+        // Get and validate relative placement position
+        BlockPos bePos = supportPos.relative(face); // Global placement position
+        if (!level.isLoaded(bePos) || !level.getBlockState(bePos).canBeReplaced()) {
+            this.drop();
+            return;
+        }
+        Vector3f position = hitPosition.subtract(bePos.getX(), bePos.getY(), bePos.getZ()).toVector3f(); // Local (relative) placement position
 
         // Drop dat hoe (pickaxe)
         BlockState state = ModBlocks.AEROLITE_PICKAXE.get()
             .defaultBlockState()
             .setValue(AerolitePickaxeBlock.FACING, face);
-        if (!level.setBlock(bePosition, state, Block.UPDATE_ALL)) {
+        if (!level.setBlock(bePos, state, Block.UPDATE_ALL)) {
             this.drop();
             return;
         }
 
         // Tell the entity he's the father
-        if (!(level.getBlockEntity(bePosition) instanceof AerolitePickaxeBlockEntity be)) {
+        if (!(level.getBlockEntity(bePos) instanceof AerolitePickaxeBlockEntity be)) {
             this.drop();
             return;
         }
@@ -137,7 +145,7 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         be.setLocalUp(localUp);
         be.updateOrientation();
         be.setChanged();
-        level.sendBlockUpdated(bePosition, state, state, Block.UPDATE_ALL);
+        level.sendBlockUpdated(bePos, state, state, Block.UPDATE_ALL);
         this.discard();
     }
 

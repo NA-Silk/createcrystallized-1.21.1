@@ -17,33 +17,42 @@ public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable
     /// Stored ItemStack to be returned on block removal
     private ItemStack stack = ItemStack.EMPTY;
     public void setStack(ItemStack stack) {
-        this.stack = stack.copy();
+        this.stack = stack;
     }
     public ItemStack getStack() {
         return this.stack;
     }
     public ItemStack popStack() {
-        ItemStack result = this.stack.copy();
+        ItemStack result = this.stack.copy(); // Return a copy since we're changing the stored one
         this.stack = ItemStack.EMPTY;
         return result;
     }
 
-    /// Rendering position relative to world block position
+    /// Permanent rendering position relative to world block position
     private final Vector3f position = new Vector3f(0, 0, 0);
     public void setPosition(Vector3f position) {
         this.position.set(position);
     }
     public Vector3f getPosition() {
-        return this.position;
+        return new Vector3f(this.position);
     }
 
-    /// Rendering forward direction relative to world axes
+    /// Permanent rendering forward direction relative to world axes
     private final Vector3f direction = new Vector3f(0, 1, 0);
     public void setDirection(Vector3f direction) {
         this.direction.set(direction);
     }
     public Vector3f getDirection() {
-        return this.direction;
+        return new Vector3f(this.direction);
+    }
+
+    /// Permanent rendering local-up reference
+    private final Vector3f localUp = new Vector3f(0, 1, 0);
+    public void setLocalUp(Vector3f localUp) {
+        this.localUp.set(localUp);
+    }
+    public Vector3f getLocalUp() {
+        return new Vector3f(this.localUp);
     }
 
 
@@ -57,12 +66,15 @@ public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         if (!this.stack.isEmpty()) tag.put("Stack", this.stack.save(registries));
-        tag.putFloat("RelPositionX", this.position.x);
-        tag.putFloat("RelPositionY", this.position.y);
-        tag.putFloat("RelPositionZ", this.position.z);
+        tag.putFloat("PositionX", this.position.x);
+        tag.putFloat("PositionY", this.position.y);
+        tag.putFloat("PositionZ", this.position.z);
         tag.putFloat("DirectionX", this.direction.x);
         tag.putFloat("DirectionY", this.direction.y);
         tag.putFloat("DirectionZ", this.direction.z);
+        tag.putFloat("LocalUpX", this.localUp.x);
+        tag.putFloat("LocalUpY", this.localUp.y);
+        tag.putFloat("LocalUpZ", this.localUp.z);
     }
 
     @Override
@@ -71,12 +83,15 @@ public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable
         this.stack = tag.contains("Stack") ?
             ItemStack.parse(registries, tag.getCompound("Stack")).orElse(ItemStack.EMPTY) :
             ItemStack.EMPTY;
-        if (tag.contains("RelPositionX") && tag.contains("RelPositionY") && tag.contains("RelPositionZ")) {
-            this.position.set(tag.getFloat("RelPositionX"), tag.getFloat("RelPositionY"), tag.getFloat("RelPositionZ"));
+        if (tag.contains("PositionX") && tag.contains("PositionY") && tag.contains("PositionZ")) {
+            this.position.set(tag.getFloat("PositionX"), tag.getFloat("PositionY"), tag.getFloat("PositionZ"));
         } else this.position.set(0, 0, 0);
         if (tag.contains("DirectionX") && tag.contains("DirectionY") && tag.contains("DirectionZ")) {
             this.direction.set(tag.getFloat("DirectionX"), tag.getFloat("DirectionY"), tag.getFloat("DirectionZ"));
         } else this.direction.set(0, 1, 0);
+        if (tag.contains("LocalUpX") && tag.contains("LocalUpY") && tag.contains("LocalUpZ")) {
+            this.localUp.set(tag.getFloat("LocalUpX"), tag.getFloat("LocalUpY"), tag.getFloat("LocalUpZ"));
+        } else this.localUp.set(0, 1, 0);
     }
 
     @Override
@@ -96,6 +111,7 @@ public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable
         this.stack = ItemStack.EMPTY;
         this.position.set(0, 0, 0);
         this.direction.set(0, 1, 0);
+        this.localUp.set(0, 1, 0);
         this.setChanged();
     }
 }

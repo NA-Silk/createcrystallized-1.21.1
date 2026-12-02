@@ -31,6 +31,9 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 public class AerolitePickaxeItemEntity extends AbstractArrow {
+    private Vector3f previousVelocity;
+
+
     /// CONSTRUCTORS
     public AerolitePickaxeItemEntity(EntityType<AerolitePickaxeItemEntity> type, Level level) {
         super(type, level);
@@ -79,7 +82,7 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         if (!(this.level() instanceof ServerLevel level)) return;
 
         // Get hit position
-        Vec3 hitPosition = result.getLocation();
+        Vec3 hitPosition = result.getLocation(); // Local collision position
 
         // On-hit sound
         level.playSound(
@@ -89,25 +92,30 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
             0.6f, 2.0f
         );
 
-        // Get local hit direction
-        Vec3 projectilePosition = this.position();
+        // Get local direction and roll
+        Vec3 projectilePosition = this.position(); // Global projectile position
+        Vector3f localUp = new Vector3f(0, 1, 0); // Global up axis
         SubLevel subLevel = Sable.HELPER.getContaining(level, hitPosition);
-        if (subLevel != null) projectilePosition = subLevel.logicalPose().transformPositionInverse(projectilePosition);
-        Vec3 projectileDirection = hitPosition.subtract(projectilePosition); // Subtract before converting to Vector3f
+        if (subLevel != null) {
+            projectilePosition = subLevel.logicalPose().transformPositionInverse(projectilePosition); // Local projectile position
+            subLevel.logicalPose().orientation().transformInverseUnit(localUp); // Local up axis
+        }
+        Vec3 projectileDirection = hitPosition.subtract(projectilePosition); // Local (relative) direction
+        localUp.normalize();
 
         // Get normalized direction
-        Direction face = result.getDirection();
+        Direction face = result.getDirection(); // Local (relative) direction
         Vector3f direction = (projectileDirection.lengthSqr() > 1e-7d) ?
-            projectileDirection.normalize().toVector3f() : // Normalized hitDirection
+            projectileDirection.normalize().toVector3f() : // Normalized projectileDirection
             face.step().negate(); // Default
 
-        // Get relative attachment position
-        BlockPos bePosition = result.getBlockPos().relative(face);
+        // Get relative placement position
+        BlockPos bePosition = result.getBlockPos().relative(face); // Global placement position
         if (!level.isLoaded(bePosition) || !level.getBlockState(bePosition).canBeReplaced()) {
             this.drop();
             return;
         }
-        Vector3f position = hitPosition.subtract(bePosition.getX(), bePosition.getY(), bePosition.getZ()).toVector3f();
+        Vector3f position = hitPosition.subtract(bePosition.getX(), bePosition.getY(), bePosition.getZ()).toVector3f(); // Local (relative) placement position
 
         // Drop dat hoe (pickaxe)
         BlockState state = ModBlocks.AEROLITE_PICKAXE.get()
@@ -123,9 +131,10 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
             this.drop();
             return;
         }
-        be.setStack(this.getPickupItem());
+        be.setStack(this.getPickupItem().copy());
         be.setPosition(position);
         be.setDirection(direction);
+        be.setLocalUp(localUp);
         be.setChanged();
         level.sendBlockUpdated(bePosition, state, state, Block.UPDATE_ALL);
         this.discard();
@@ -166,9 +175,8 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
 
     /// RENDERING
     // Having to reinvent interpolated because Sable has one tiny lil baby lil stupid bug in it
-    private Vector3f SMOOTH;
     public Vector3f getPreviousVelocity() {
-        return SMOOTH != null ? SMOOTH : this.getVelocity();
+        return this.previousVelocity != null ? new Vector3f(this.previousVelocity) : this.getVelocity();
     }
 
     public Vector3f getVelocity() {
@@ -178,7 +186,7 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
     // Used with the above for the thrown item rendering to look s m o o t h
     @Override
     public void tick() {
-        if (this.level().isClientSide) SMOOTH = this.getVelocity();
+        if (this.level().isClientSide) this.previousVelocity = this.getVelocity();
         super.tick();
     }
 

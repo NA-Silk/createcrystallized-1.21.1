@@ -45,7 +45,7 @@ public class AerolitePickaxeItemEntityRenderer extends EntityRenderer<AerolitePi
         Vector3f worldUp = new Vector3f(UP);
 
         // Safely lerp and normalize the pickaxe velocity to get forward direction
-        Vector3f direction = new Vector3f(entity.getPreviousVelocity()).lerp(entity.getVelocity(), partialTicks);
+        Vector3f direction = entity.getPreviousVelocity().lerp(entity.getVelocity(), partialTicks);
         if (direction.lengthSquared() > 1e-7f) direction.normalize();
         else direction.set(FORWARD_AXIS);
 

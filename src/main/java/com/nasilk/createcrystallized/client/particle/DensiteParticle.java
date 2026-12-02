@@ -61,7 +61,7 @@ public class DensiteParticle extends TerrainParticle {
 
 
     public static class Provider implements ParticleProvider<SimpleParticleType> {
-        BlockEntry<Block> blockEntry;
+        final BlockEntry<Block> blockEntry;
         public Provider(SpriteSet ignored, BlockEntry<Block> blockEntry) {
             this.blockEntry = blockEntry;
         }

@@ -20,7 +20,7 @@ public class AerolitePickaxeItemEntityRenderer extends EntityRenderer<AerolitePi
     private static final Vector3fc UP = new Vector3f(0, 1, 0);
     private static final Vector3fc FORWARD_AXIS = new Vector3f(0, 1, 0);
     private static final Vector3fc ROLL_AXIS = new Vector3f(1, 0, 0);
-    private static final Quaternionf SHIFT = Axis.ZP.rotationDegrees(-70.0f);
+    private static final Quaternionf SHIFT = Axis.ZP.rotationDegrees(-70.0f); // Breaks everything if removed ¯\_(ツ)_/¯
 
     @Override
     public ResourceLocation getTextureLocation(AerolitePickaxeItemEntity aerolitePickaxeItemEntity) {

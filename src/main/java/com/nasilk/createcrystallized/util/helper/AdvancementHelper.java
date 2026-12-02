@@ -33,6 +33,7 @@ public final class AdvancementHelper {
         }
     }
 
+    /// HELPER OF THE YEAR AWARD WINNER
     // Give advancement to specific player
     public static void yoinkerSploinker(Player player, String id) {
         if (!(player instanceof ServerPlayer serverPlayer)) return;

@@ -29,35 +29,35 @@ public final class ModItems {
     ).register();
 
     public static final ItemEntry<AeroliteSwordItem> AEROLITE_SWORD = REGISTRATE.item(
-            "aerolite_sword",
-            (properties) -> new AeroliteSwordItem(ModTiers.AEROLITE, properties
-                    .stacksTo(1)
-                    .attributes(SwordItem.createAttributes(ModTiers.AEROLITE, 2.5f, -2.4f))
-            )
+        "aerolite_sword",
+        (properties) -> new AeroliteSwordItem(ModTiers.AEROLITE, properties
+            .stacksTo(1)
+            .attributes(SwordItem.createAttributes(ModTiers.AEROLITE, 2.5f, -2.4f))
+        )
     ).register();
 
     public static final ItemEntry<AeroliteAxeItem> AEROLITE_AXE = REGISTRATE.item(
-            "aerolite_axe",
-            (properties) -> new AeroliteAxeItem(ModTiers.AEROLITE, properties
-                    .stacksTo(1)
-                    .attributes(AxeItem.createAttributes(ModTiers.AEROLITE, 5.0f, -3.0f))
-            )
+        "aerolite_axe",
+        (properties) -> new AeroliteAxeItem(ModTiers.AEROLITE, properties
+            .stacksTo(1)
+            .attributes(AxeItem.createAttributes(ModTiers.AEROLITE, 5.0f, -3.0f))
+        )
     ).register();
 
     public static final ItemEntry<AeroliteHoeItem> AEROLITE_HOE = REGISTRATE.item(
-            "aerolite_hoe",
-            (properties) -> new AeroliteHoeItem(ModTiers.AEROLITE, properties
-                    .stacksTo(1)
-                    .attributes(SwordItem.createAttributes(ModTiers.AEROLITE, 0.0f, -3.0f))
-            )
+        "aerolite_hoe",
+        (properties) -> new AeroliteHoeItem(ModTiers.AEROLITE, properties
+            .stacksTo(1)
+            .attributes(SwordItem.createAttributes(ModTiers.AEROLITE, 0.0f, -3.0f))
+        )
     ).register();
 
     public static final ItemEntry<AerolitePickaxeItem> AEROLITE_PICKAXE = REGISTRATE.item(
-            "aerolite_pickaxe",
-            (properties) -> new AerolitePickaxeItem(ModTiers.AEROLITE, properties
-                    .stacksTo(1)
-                    .attributes(PickaxeItem.createAttributes(ModTiers.AEROLITE, 1.5f, -2.8f))
-            )
+        "aerolite_pickaxe",
+        (properties) -> new AerolitePickaxeItem(ModTiers.AEROLITE, properties
+            .stacksTo(1)
+            .attributes(PickaxeItem.createAttributes(ModTiers.AEROLITE, 1.5f, -2.8f))
+        )
     ).register();
 
     /// CRAFTING ITEMS
@@ -93,8 +93,8 @@ public final class ModItems {
     ).register();
 
     public static final ItemEntry<Item> AEROLITE_NUGGET = REGISTRATE.item(
-            "aerolite_nugget",
-            (properties) -> new Item(properties.stacksTo(64))
+        "aerolite_nugget",
+        (properties) -> new Item(properties.stacksTo(64))
     ).register();
 
     public static final ItemEntry<Item> AEROLITE_SHEET = REGISTRATE.item(
@@ -108,10 +108,12 @@ public final class ModItems {
     ).register();
 
     // Transitional items (for sequenced assembly not gender affirmation)
-    public static final ItemEntry<Item> SHIMMERGLASS_ROD_TRANS = REGISTRATE.item(
-        "shimmerglass_rod_trans",
-        (properties) -> new Item(properties.stacksTo(64))
-    ).register();
+    static {
+        REGISTRATE.item(
+            "shimmerglass_rod_trans",
+            (properties) -> new Item(properties.stacksTo(1))
+        ).register();
+    }
 
     /// ANIMATED ITEMS
     public static final ItemEntry<?>[] ANIMATED_ITEMS = {

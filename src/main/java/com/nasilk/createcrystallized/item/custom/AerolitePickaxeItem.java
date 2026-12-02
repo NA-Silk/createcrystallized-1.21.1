@@ -24,6 +24,7 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.DispenserBlock;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import org.joml.Vector3f;
 
@@ -34,6 +35,7 @@ public class AerolitePickaxeItem extends PickaxeItem implements ProjectileItem, 
 
     public AerolitePickaxeItem(Tier tier, Properties properties) {
         super(tier, properties);
+        DispenserBlock.registerProjectileBehavior(this); // I thought this would be funny
     }
 
     @Override

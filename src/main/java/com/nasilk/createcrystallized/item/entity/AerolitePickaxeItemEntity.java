@@ -63,7 +63,6 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
 
     // Drop the ᕮ◉ ͜つ◉ᕭ
     private void drop() {
-        // this.getPickupItem().hurtAndBreak(3, (ServerLevel) this.level(), null, item -> {}); // We already do this in the item class
         // I ran out of fucking redbull at this part
         this.level().addFreshEntity(
             new ItemEntity(
@@ -156,14 +155,14 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         if (!(this.level() instanceof ServerLevel level)) return;
 
         // Violence
-        boolean isPhantom = result.getEntity() instanceof Phantom;
+        boolean imgonna = result.getEntity() instanceof Phantom;
         result.getEntity().hurt(
             this.damageSources().thrown(this, this.getOwner()),
-            isPhantom ? 20.0f : 7.0f //Additional Racism
+            imgonna ? 20.0f : 7.0f // Additional Racism
         );
 
         // Handle awarding "Break the Ballot" advancement
-        if (isPhantom && this.getOwner() instanceof Player player) {
+        if (imgonna && this.getOwner() instanceof Player player) {
             AdvancementHelper.yoinkerSploinker(player, "break_the_ballot");
         }
 
@@ -172,9 +171,9 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         level.playSound(
             null,
             hitPosition.x, hitPosition.y, hitPosition.z,
-            isPhantom ? SoundEvents.ANVIL_LAND : SoundEvents.HEAVY_CORE_BREAK, SoundSource.BLOCKS,
-            isPhantom ? 3.0f                   : 1.0f, // Funny volume
-            isPhantom ? 0.1f                   : 1.0f  // Funny pitch
+            imgonna ? SoundEvents.ANVIL_LAND : SoundEvents.HEAVY_CORE_BREAK, SoundSource.BLOCKS,
+            imgonna ? 3.0f                   : 1.0f, // Funny volume
+            imgonna ? 0.1f                   : 1.0f  // Funny pitch
         );
 
         // Cease

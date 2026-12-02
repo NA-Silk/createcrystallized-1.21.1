@@ -91,25 +91,22 @@ public class AeroliteSwordItem  extends SwordItem implements IHaveClientItemExte
 
     @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remainingTicks) {
-        if (level instanceof ServerLevel serverLevel && entity instanceof Player player && level.random.nextFloat() < 0.5f) {
-            serverLevel.sendParticles(
-                ParticleTypes.DUST_PLUME,
-                player.getX(), player.getY(), player.getZ(),
-                1,
-                0.1d, 0.1d, 0.1d,
-                0.02d
-            );
-        }
-
-        if (!level.isClientSide && getUseDuration(stack, entity) - remainingTicks == MAX_CHARGE) {
-            level.playSound(
-                null,
-                entity.blockPosition(),
-                SoundEvents.BREEZE_LAND,
-                SoundSource.PLAYERS,
-                1.0F,
-                1.0F
-            );
+        if (level instanceof ServerLevel serverLevel) {
+            if (entity instanceof Player player && level.random.nextFloat() < 0.5f) {
+                serverLevel.sendParticles(
+                    ParticleTypes.DUST_PLUME,
+                    player.getX(), player.getY(), player.getZ(), 1,
+                    0.1d, 0.1d, 0.1d, 0.02d
+                );
+            }
+            if (getUseDuration(stack, entity) - remainingTicks == MAX_CHARGE) {
+                serverLevel.playSound(
+                    null,
+                    entity.blockPosition(),
+                    SoundEvents.BREEZE_LAND, SoundSource.PLAYERS,
+                    1.0f, 1.0f
+                );
+            }
         }
     }
 

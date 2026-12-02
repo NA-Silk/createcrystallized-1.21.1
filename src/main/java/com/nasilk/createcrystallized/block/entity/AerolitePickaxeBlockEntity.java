@@ -11,9 +11,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import org.joml.Quaternionf;
 import org.joml.Vector3f;
+import org.joml.Vector3fc;
 
 public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable {
+    private static final Vector3fc UP = new Vector3f(0, 1, 0);
+    private static final Vector3fc FORWARD_AXIS = new Vector3f(0, 1, 0);
+    private static final Vector3fc ROLL_AXIS = new Vector3f(1, 0, 0);
+
     /// Stored ItemStack to be returned on block removal
     private ItemStack stack = ItemStack.EMPTY;
     public void setStack(ItemStack stack) {
@@ -29,7 +35,7 @@ public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable
     }
 
     /// Permanent rendering position relative to world block position
-    private final Vector3f position = new Vector3f(0, 0, 0);
+    private final Vector3f position = new Vector3f().zero();
     public void setPosition(Vector3f position) {
         this.position.set(position);
     }
@@ -38,7 +44,7 @@ public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable
     }
 
     /// Permanent rendering forward direction relative to world axes
-    private final Vector3f direction = new Vector3f(0, 1, 0);
+    private final Vector3f direction = new Vector3f(FORWARD_AXIS);
     public void setDirection(Vector3f direction) {
         this.direction.set(direction);
     }
@@ -47,12 +53,41 @@ public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable
     }
 
     /// Permanent rendering local-up reference
-    private final Vector3f localUp = new Vector3f(0, 1, 0);
+    private final Vector3f localUp = new Vector3f(UP);
     public void setLocalUp(Vector3f localUp) {
         this.localUp.set(localUp);
     }
     public Vector3f getLocalUp() {
         return new Vector3f(this.localUp);
+    }
+
+    /// Permanent rendering orientation
+    private final Quaternionf orientation = new Quaternionf();
+    public void updateOrientation() {
+        // Get local-up axis (thanks sable), direction, and relative position copies
+        Vector3f localUp = this.getLocalUp();
+        Vector3f direction = this.getDirection();
+
+        // Compute forward rotation from local-up (alignment quaternion)
+        Quaternionf alignment = new Quaternionf().rotationTo(FORWARD_AXIS, direction);
+
+        // Compute current roll (perpendicular to forward, should point up)
+        Vector3f currentRoll = new Vector3f(ROLL_AXIS).rotate(alignment);
+        if (Math.abs(localUp.dot(direction)) > 0.999f) localUp.set(currentRoll); // Handle parallel local-up and direction
+
+        // Compute angle between current roll and local-up (desired roll)
+        float rollOffset = (float) Math.atan2(                       // atan2(0, 1) = 0
+            direction.dot(new Vector3f(currentRoll).cross(localUp)), // 0 if localUp = currentRoll
+            currentRoll.dot(localUp)                                 // 1 if localUp = currentRoll
+        );
+        Quaternionf roll = new Quaternionf().rotationAxis(rollOffset, direction);
+
+        // Combine roll quaternion and alignment quaternion (Q_align := Q_roll * Q_align; premul order)
+        alignment.premul(roll);
+        this.orientation.set(alignment);
+    }
+    public Quaternionf getOrientation() {
+        return new Quaternionf(this.orientation);
     }
 
 
@@ -85,13 +120,14 @@ public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable
             ItemStack.EMPTY;
         if (tag.contains("PositionX") && tag.contains("PositionY") && tag.contains("PositionZ")) {
             this.position.set(tag.getFloat("PositionX"), tag.getFloat("PositionY"), tag.getFloat("PositionZ"));
-        } else this.position.set(0, 0, 0);
+        } else this.position.zero();
         if (tag.contains("DirectionX") && tag.contains("DirectionY") && tag.contains("DirectionZ")) {
             this.direction.set(tag.getFloat("DirectionX"), tag.getFloat("DirectionY"), tag.getFloat("DirectionZ"));
-        } else this.direction.set(0, 1, 0);
+        } else this.direction.set(FORWARD_AXIS);
         if (tag.contains("LocalUpX") && tag.contains("LocalUpY") && tag.contains("LocalUpZ")) {
             this.localUp.set(tag.getFloat("LocalUpX"), tag.getFloat("LocalUpY"), tag.getFloat("LocalUpZ"));
-        } else this.localUp.set(0, 1, 0);
+        } else this.localUp.set(UP);
+        this.updateOrientation();
     }
 
     @Override
@@ -109,9 +145,10 @@ public class AerolitePickaxeBlockEntity extends BlockEntity implements Clearable
     @Override
     public void clearContent() {
         this.stack = ItemStack.EMPTY;
-        this.position.set(0, 0, 0);
-        this.direction.set(0, 1, 0);
-        this.localUp.set(0, 1, 0);
+        this.position.zero();
+        this.direction.set(FORWARD_AXIS);
+        this.localUp.set(UP);
+        this.updateOrientation();
         this.setChanged();
     }
 }

@@ -106,7 +106,7 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         // Get normalized direction
         Direction face = result.getDirection(); // Local (relative) direction
         Vector3f direction = (projectileDirection.lengthSqr() > 1e-7d) ?
-            projectileDirection.normalize().toVector3f() : // Normalized projectileDirection
+            projectileDirection.toVector3f().normalize() : // Normalized projectileDirection
             face.step().negate(); // Default
 
         // Get relative placement position
@@ -135,6 +135,7 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         be.setPosition(position);
         be.setDirection(direction);
         be.setLocalUp(localUp);
+        be.updateOrientation();
         be.setChanged();
         level.sendBlockUpdated(bePosition, state, state, Block.UPDATE_ALL);
         this.discard();

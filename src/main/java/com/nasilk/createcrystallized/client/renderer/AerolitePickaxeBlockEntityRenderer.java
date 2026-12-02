@@ -13,17 +13,21 @@ import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
 import org.joml.Quaternionf;
-import org.joml.Vector3d;
 import org.joml.Vector3f;
+import org.joml.Vector3fc;
 
 public class AerolitePickaxeBlockEntityRenderer implements BlockEntityRenderer<AerolitePickaxeBlockEntity> {
     private final ItemRenderer itemRenderer;
+    private static final Vector3fc UP = new Vector3f(0, 1, 0);
+    private static final Vector3fc FORWARD_AXIS = new Vector3f(0, 1, 0);
+    private static final Vector3fc ROLL_AXIS = new Vector3f(1, 0, 0);
+    private static final Quaternionf SHIFT = Axis.ZP.rotationDegrees(-70.0f);
 
     public AerolitePickaxeBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         this.itemRenderer = context.getItemRenderer();
     }
 
-    // TODO
+    // TODO Fix the singularity through the poles
     @Override
     public void render(
         AerolitePickaxeBlockEntity entity,
@@ -33,39 +37,39 @@ public class AerolitePickaxeBlockEntityRenderer implements BlockEntityRenderer<A
         int packedLight,
         int packedOverlay
     ) {
-        // Assign world-up axis
-        Vector3f worldUp = new Vector3f(0, 1, 0);
+        // Assign world-up axis (thanks sable, I love that transform line, very fun...)
+        Vector3f worldUp = new Vector3f(UP);
         SubLevel subLevel = Sable.HELPER.getContaining(entity.getLevel(), entity.getBlockPos());
-        if (subLevel instanceof ClientSubLevel clientSubLevel) {
-            Quaternionf worldToLocal = new Quaternionf(clientSubLevel.renderPose().orientation()).invert();
-            worldToLocal.transform(worldUp);
-        }
+        if (subLevel instanceof ClientSubLevel clientSubLevel) clientSubLevel.renderPose(partialTick).orientation().transformInverseUnit(worldUp);
 
-        // Get forward
-        Vector3d direction = entity.getDirection();
-        Vector3f forward = new Vector3f((float) direction.x(), (float) direction.y(), (float) direction.z());
+        // Safely normalize and get forward direction and relative position
+        Vector3f direction = new Vector3f(entity.getDirection());
+        if (direction.lengthSquared() > 1e-7f) direction.normalize();
+        else direction.set(FORWARD_AXIS);
+        Vector3f position = entity.getPosition();
 
         // Compute forward rotation from local-up (alignment quaternion)
-        Quaternionf rotation = new Quaternionf().rotationTo(new Vector3f(0, 1, 0), forward);
+        Quaternionf alignment = new Quaternionf().rotationTo(FORWARD_AXIS, direction);
 
         // Compute current roll (perpendicular to forward, should point up)
-        Vector3f currentRoll = new Vector3f(1, 0, 0).rotate(rotation);
-        if (Math.abs(worldUp.dot(forward)) > 0.999f) worldUp.set(1, 0, 0); // The price is right ahh number TODO Why?
+        Vector3f currentRoll = new Vector3f(ROLL_AXIS).rotate(alignment);
+        if (Math.abs(worldUp.dot(direction)) > 0.999f) worldUp.set(currentRoll); // Handle parallel world-up and direction
 
         // Compute angle between current roll and world-up (desired roll)
-        float rollOffset = (float) Math.atan2(
-            forward.dot(new Vector3f(currentRoll).cross(worldUp)),
-            currentRoll.dot(worldUp)
+        float rollOffset = (float) Math.atan2(                       // atan2(0, 1) = 0
+            direction.dot(new Vector3f(currentRoll).cross(worldUp)), // 0 if worldUp = currentRoll
+            currentRoll.dot(worldUp)                                 // 1 if worldUp = currentRoll
         );
+        Quaternionf roll = new Quaternionf().rotationAxis(rollOffset, direction);
 
-        // Combine roll quaternion and alignment quaternion
-        rotation.premul(new Quaternionf().rotationAxis(rollOffset, forward));
+        // Combine roll quaternion and alignment quaternion (Q_align := Q_roll * Q_align; premul order)
+        alignment.premul(roll);
 
         // Render with translation and rotations
         poseStack.pushPose();
-        poseStack.translate(entity.getRelPosition().x, entity.getRelPosition().y, entity.getRelPosition().z);
-        poseStack.mulPose(rotation);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(-70.0f));
+        poseStack.translate(position.x, position.y, position.z);
+        poseStack.mulPose(alignment);
+        poseStack.mulPose(SHIFT);
         itemRenderer.renderStatic(
             entity.getStack(),
             ItemDisplayContext.NONE,

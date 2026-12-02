@@ -85,10 +85,12 @@ public class AerolitePickaxeBlock extends DirectionalBlock implements IBE<Aeroli
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
         super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
         if (!level.isClientSide &&
+            //(pos.relative(state.getValue(FACING).getOpposite()).equals(neighborPos) || movedByPiston) && // TODO Verify non-player destruction
             pos.relative(state.getValue(FACING).getOpposite()).equals(neighborPos) &&
             level.getBlockEntity(pos) instanceof AerolitePickaxeBlockEntity be
         ) {
             ItemStack stack = be.popStack();
+            be.setChanged();
             if (!stack.isEmpty()) Block.popResource(level, pos, stack);
             level.destroyBlock(pos, false);
         }
@@ -98,6 +100,7 @@ public class AerolitePickaxeBlock extends DirectionalBlock implements IBE<Aeroli
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof AerolitePickaxeBlockEntity be) {
             ItemStack stack = be.popStack();
+            be.setChanged();
             if (!stack.isEmpty()) Block.popResource(level, pos, stack);
         }
         return super.playerWillDestroy(level, pos, state, player);
@@ -108,6 +111,7 @@ public class AerolitePickaxeBlock extends DirectionalBlock implements IBE<Aeroli
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (level.getBlockEntity(pos) instanceof AerolitePickaxeBlockEntity be) {
             ItemStack stack = be.popStack();
+            be.setChanged();
             if (!stack.isEmpty() && !player.addItem(stack)) Block.popResource(level, pos, stack);
             level.destroyBlock(pos, false);
         }
@@ -137,7 +141,7 @@ public class AerolitePickaxeBlock extends DirectionalBlock implements IBE<Aeroli
     // PARTICLES
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-        if (!state.is(newState.getBlock()) && !isMoving) addParticles(level, pos);
+        if (!state.is(newState.getBlock())) addParticles(level, pos);
         super.onRemove(state, level, pos, newState, isMoving);
     }
 

@@ -8,7 +8,6 @@ import com.nasilk.createcrystallized.item.ModItems;
 import com.nasilk.createcrystallized.item.custom.AerolitePickaxeItem;
 import com.nasilk.createcrystallized.util.helper.AdvancementHelper;
 import dev.ryanhcode.sable.Sable;
-import dev.ryanhcode.sable.companion.math.JOMLConversion;
 import dev.ryanhcode.sable.sublevel.SubLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,7 +28,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3d;
+import org.joml.Vector3f;
 
 public class AerolitePickaxeItemEntity extends AbstractArrow {
     /// CONSTRUCTORS
@@ -80,7 +79,7 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         if (!(this.level() instanceof ServerLevel level)) return;
 
         // Get hit position
-        Vector3d hitPosition = JOMLConversion.toJOML(result.getLocation());
+        Vec3 hitPosition = result.getLocation();
 
         // On-hit sound
         level.playSound(
@@ -91,15 +90,16 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         );
 
         // Get local hit direction
-        Vector3d iePosition = JOMLConversion.toJOML(this.position());
-        SubLevel subLevel = Sable.HELPER.getContaining(level, result.getLocation());
-        if (subLevel != null) subLevel.logicalPose().transformPositionInverse(iePosition);
-        Vector3d direction = new Vector3d(hitPosition).sub(iePosition);
+        Vec3 projectilePosition = this.position();
+        SubLevel subLevel = Sable.HELPER.getContaining(level, hitPosition);
+        if (subLevel != null) projectilePosition = subLevel.logicalPose().transformPositionInverse(projectilePosition);
+        Vec3 projectileDirection = hitPosition.subtract(projectilePosition); // Subtract before converting to Vector3f
 
         // Get normalized direction
         Direction face = result.getDirection();
-        if (direction.lengthSquared() > 1e-7d) direction.normalize(); // Normalized hitDirection
-        else direction.set(-face.getStepX(), -face.getStepY(), -face.getStepZ()); // Default
+        Vector3f direction = (projectileDirection.lengthSqr() > 1e-7d) ?
+            projectileDirection.normalize().toVector3f() : // Normalized hitDirection
+            face.step().negate(); // Default
 
         // Get relative attachment position
         BlockPos bePosition = result.getBlockPos().relative(face);
@@ -107,7 +107,7 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
             this.drop();
             return;
         }
-        Vector3d relPosition = new Vector3d(hitPosition).sub(JOMLConversion.atLowerCornerOf(bePosition));
+        Vector3f position = hitPosition.subtract(bePosition.getX(), bePosition.getY(), bePosition.getZ()).toVector3f();
 
         // Drop dat hoe (pickaxe)
         BlockState state = ModBlocks.AEROLITE_PICKAXE.get()
@@ -124,7 +124,7 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
             return;
         }
         be.setStack(this.getPickupItem());
-        be.setRelPosition(relPosition);
+        be.setPosition(position);
         be.setDirection(direction);
         be.setChanged();
         level.sendBlockUpdated(bePosition, state, state, Block.UPDATE_ALL);
@@ -166,13 +166,13 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
 
     /// RENDERING
     // Having to reinvent interpolated because Sable has one tiny lil baby lil stupid bug in it
-    private Vector3d SMOOTH;
-    public Vector3d getPreviousVelocity() {
+    private Vector3f SMOOTH;
+    public Vector3f getPreviousVelocity() {
         return SMOOTH != null ? SMOOTH : this.getVelocity();
     }
 
-    public Vector3d getVelocity() {
-        return JOMLConversion.toJOML(this.getDeltaMovement());
+    public Vector3f getVelocity() {
+        return this.getDeltaMovement().toVector3f();
     }
 
     // Used with the above for the thrown item rendering to look s m o o t h

@@ -844,7 +844,12 @@ public final class ModBlocks {
 
     /// What are we even doing anymore?
     public static final BlockEntry<Block> AEROLITE_PICKAXE = registerBlock(
-        "aerolite_pickaxe_block", AerolitePickaxeBlock::new
+        "aerolite_pickaxe_block",
+        (properties) -> new AerolitePickaxeBlock(properties
+            .noLootTable()
+            .pushReaction(PushReaction.BLOCK)
+            .strength(0.0f, 1.5f)
+        )
     );
 
     public static void init() {

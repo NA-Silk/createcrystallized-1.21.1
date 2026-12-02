@@ -8,7 +8,6 @@ import com.nasilk.createcrystallized.item.ModItems;
 import com.nasilk.createcrystallized.item.custom.AerolitePickaxeItem;
 import com.nasilk.createcrystallized.util.helper.AdvancementHelper;
 import dev.ryanhcode.sable.Sable;
-import dev.ryanhcode.sable.companion.math.JOMLConversion;
 import dev.ryanhcode.sable.sublevel.SubLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,9 +28,12 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3d;
+import org.joml.Vector3f;
 
 public class AerolitePickaxeItemEntity extends AbstractArrow {
+    private Vector3f previousVelocity;
+
+
     /// CONSTRUCTORS
     public AerolitePickaxeItemEntity(EntityType<AerolitePickaxeItemEntity> type, Level level) {
         super(type, level);
@@ -80,7 +82,7 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         if (!(this.level() instanceof ServerLevel level)) return;
 
         // Get hit position
-        Vector3d hitPosition = JOMLConversion.toJOML(result.getLocation());
+        Vec3 hitPosition = result.getLocation(); // Local collision position
 
         // On-hit sound
         level.playSound(
@@ -90,44 +92,60 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
             0.6f, 2.0f
         );
 
-        // Get local hit direction
-        Vector3d iePosition = JOMLConversion.toJOML(this.position());
-        SubLevel subLevel = Sable.HELPER.getContaining(level, result.getLocation());
-        if (subLevel != null) subLevel.logicalPose().transformPositionInverse(iePosition);
-        Vector3d direction = new Vector3d(hitPosition).sub(iePosition);
+        // Get local direction and roll
+        Vec3 projectilePosition = this.position(); // Global projectile position
+        Vector3f localUp = new Vector3f(0, 1, 0); // Global up axis
+        SubLevel subLevel = Sable.HELPER.getContaining(level, hitPosition);
+        if (subLevel != null) {
+            projectilePosition = subLevel.logicalPose().transformPositionInverse(projectilePosition); // Local projectile position
+            subLevel.logicalPose().orientation().transformInverseUnit(localUp); // Local up axis
+        }
+        Vec3 projectileDirection = hitPosition.subtract(projectilePosition); // Local (relative) direction
+        localUp.normalize();
 
-        // Get normalized direction
+        // Get and validate face
         Direction face = result.getDirection();
-        if (direction.lengthSquared() > 1e-7d) direction.normalize(); // Normalized hitDirection
-        else direction.set(-face.getStepX(), -face.getStepY(), -face.getStepZ()); // Default
-
-        // Get relative attachment position
-        BlockPos bePosition = result.getBlockPos().relative(face);
-        if (!level.isLoaded(bePosition) || !level.getBlockState(bePosition).canBeReplaced()) {
+        BlockPos supportPos = result.getBlockPos();
+        BlockState supportState = level.getBlockState(supportPos);
+        if (!supportState.isFaceSturdy(level, supportPos, face)) {
             this.drop();
             return;
         }
-        Vector3d relPosition = new Vector3d(hitPosition).sub(JOMLConversion.atLowerCornerOf(bePosition));
+
+        // Get normalized direction
+        Vector3f direction = (projectileDirection.lengthSqr() > 1e-7d) ? // Local (relative) direction
+            projectileDirection.toVector3f().normalize() : // Normalized projectileDirection
+            face.step().negate(); // Default
+
+        // Get and validate relative placement position
+        BlockPos bePos = supportPos.relative(face); // Global placement position
+        if (!level.isLoaded(bePos) || !level.getBlockState(bePos).canBeReplaced()) {
+            this.drop();
+            return;
+        }
+        Vector3f position = hitPosition.subtract(bePos.getX(), bePos.getY(), bePos.getZ()).toVector3f(); // Local (relative) placement position
 
         // Drop dat hoe (pickaxe)
         BlockState state = ModBlocks.AEROLITE_PICKAXE.get()
             .defaultBlockState()
             .setValue(AerolitePickaxeBlock.FACING, face);
-        if (!level.setBlock(bePosition, state, Block.UPDATE_ALL)) {
+        if (!level.setBlock(bePos, state, Block.UPDATE_ALL)) {
             this.drop();
             return;
         }
 
         // Tell the entity he's the father
-        if (!(level.getBlockEntity(bePosition) instanceof AerolitePickaxeBlockEntity be)) {
+        if (!(level.getBlockEntity(bePos) instanceof AerolitePickaxeBlockEntity be)) {
             this.drop();
             return;
         }
-        be.setStack(this.getPickupItem());
-        be.setRelPosition(relPosition);
+        be.setStack(this.getPickupItem().copy());
+        be.setPosition(position);
         be.setDirection(direction);
+        be.setLocalUp(localUp);
+        be.updateOrientation();
         be.setChanged();
-        level.sendBlockUpdated(bePosition, state, state, Block.UPDATE_ALL);
+        level.sendBlockUpdated(bePos, state, state, Block.UPDATE_ALL);
         this.discard();
     }
 
@@ -166,19 +184,18 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
 
     /// RENDERING
     // Having to reinvent interpolated because Sable has one tiny lil baby lil stupid bug in it
-    private Vector3d SMOOTH;
-    public Vector3d getPreviousVelocity() {
-        return SMOOTH != null ? SMOOTH : this.getVelocity();
+    public Vector3f getPreviousVelocity() {
+        return this.previousVelocity != null ? new Vector3f(this.previousVelocity) : this.getVelocity();
     }
 
-    public Vector3d getVelocity() {
-        return JOMLConversion.toJOML(this.getDeltaMovement());
+    public Vector3f getVelocity() {
+        return this.getDeltaMovement().toVector3f();
     }
 
     // Used with the above for the thrown item rendering to look s m o o t h
     @Override
     public void tick() {
-        if (this.level().isClientSide) SMOOTH = this.getVelocity();
+        if (this.level().isClientSide) this.previousVelocity = this.getVelocity();
         super.tick();
     }
 

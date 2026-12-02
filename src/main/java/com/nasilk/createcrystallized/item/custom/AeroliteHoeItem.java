@@ -128,10 +128,8 @@ public class AeroliteHoeItem extends HoeItem implements IHaveClientItemExtension
         level.playSound(
             null,
             blockPos,
-            SoundEvents.MACE_SMASH_AIR,
-            SoundSource.BLOCKS,
-            1.0F,
-            1.0F
+            SoundEvents.MACE_SMASH_AIR, SoundSource.BLOCKS,
+            1.0f, 1.0f
         );
     }
 
@@ -142,10 +140,8 @@ public class AeroliteHoeItem extends HoeItem implements IHaveClientItemExtension
             level.playSound(
                 null,
                 entity.blockPosition(),
-                SoundEvents.BREEZE_LAND,
-                SoundSource.PLAYERS,
-                1.0F,
-                1.0F
+                SoundEvents.BREEZE_LAND, SoundSource.PLAYERS,
+                1.0f, 1.0f
             );
         }
     }

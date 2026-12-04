@@ -13,11 +13,18 @@ import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 public final class CreateTooltipHelper {
-    public static void registerSimpleTooltip(ItemProviderEntry<?, ?> itemProvider) {
-        Item item = itemProvider.asItem();
+    public static void registerSimpleTooltip(Item item) {
         TooltipModifier.REGISTRY.register(
             item,
             new ItemDescription.Modifier(item, FontHelper.Palette.STANDARD_CREATE)
+        );
+    }
+
+    public static void registerSimpleTooltip(ItemProviderEntry<?, ?> itemProvider) {
+        Item item = itemProvider.asItem();
+        TooltipModifier.REGISTRY.register(
+                item,
+                new ItemDescription.Modifier(item, FontHelper.Palette.STANDARD_CREATE)
         );
     }
 

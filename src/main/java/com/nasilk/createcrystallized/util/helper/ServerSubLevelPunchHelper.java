@@ -8,6 +8,7 @@ import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import dev.ryanhcode.sable.sublevel.system.SubLevelPhysicsSystem;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
+import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 import java.util.Objects;
@@ -16,12 +17,8 @@ public final class ServerSubLevelPunchHelper {
     private static final double ADDITIONAL_STRENGTH_MULTIPLIER = 2.5d;
 
     // IMPORTANT: position and direction must be in the sublevel's local plot coordinate frame
-    public static void serverTryAirPunch(ServerLevel level, ServerSubLevel standingSubLevel, Player player, Vector3d localPosition, Vector3d localDirection) {
-        // Input validation
-        if (level == null || player == null || standingSubLevel == null) return;
-        if (localDirection.lengthSquared() < 1.0e-8d) return;
-
-        /// Replicating ServerboundPunchSubLevelPacket physics
+    public static void serverTryAirPunch(@NotNull ServerLevel level, @NotNull ServerSubLevel standingSubLevel, @NotNull Player player, Vector3d localPosition, Vector3d localDirection) {
+        /// Replicating minimized ServerboundPunchSubLevelPacket physics
         // Get physics system
         ServerSubLevelContainer container = SubLevelContainer.getContainer(level);
         if (container == null) return;

@@ -10,6 +10,7 @@ import com.nasilk.createcrystallized.client.renderer.DensiteWellEntityRenderer;
 import com.nasilk.createcrystallized.client.model.DensiteWellCubeModel;
 import com.nasilk.createcrystallized.dummy.ModDummyRegistry;
 import com.nasilk.createcrystallized.fluid.BaseFluidType;
+import com.nasilk.createcrystallized.fluid.ModFluids;
 import com.nasilk.createcrystallized.item.ModItems;
 import com.nasilk.createcrystallized.client.renderer.ThrownDensiteCoreRenderer;
 import com.nasilk.createcrystallized.item.ModItemEntities;
@@ -79,6 +80,9 @@ public class CreateCrystallizedClient {
             }
 
             // Custom Tooltips, add them in the lang file
+            CreateTooltipHelper.registerSimpleTooltip(ModFluids.DENSITE_EMULSION.getBucket().orElseThrow());
+            CreateTooltipHelper.registerSimpleTooltip(ModFluids.PROPULSITE_FLURRY.getBucket().orElseThrow());
+            CreateTooltipHelper.registerSimpleTooltip(ModFluids.OSCILLITE_SUSPENSION.getBucket().orElseThrow());
             CreateTooltipHelper.registerSimpleTooltip(ModItems.AEROLITE_SHOVEL);
             CreateTooltipHelper.registerSimpleTooltip(ModItems.AEROLITE_PICKAXE);
             CreateTooltipHelper.registerSimpleTooltip(ModItems.AEROLITE_AXE);

@@ -4,9 +4,7 @@ import com.nasilk.createcrystallized.CreateCrystallized;
 import com.nasilk.createcrystallized.item.ModItems;
 import com.nasilk.createcrystallized.network.payload.SkyPaddlePayload;
 import com.nasilk.createcrystallized.network.payload.SubLevelAirPunchPayload;
-import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.companion.math.JOMLConversion;
-import dev.ryanhcode.sable.sublevel.SubLevel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
@@ -35,32 +33,23 @@ public class AeroliteShovelEventHandler {
         HitResult hitResult = Minecraft.getInstance().hitResult;
         if (hitResult == null || hitResult.getType() != HitResult.Type.MISS) return;
 
-        // Dude Sables are so cool
-        sendSubLevelAirPunchPacket(minecraft, player);
-
-        // Tell server that we lost the baby
-        PacketDistributor.sendToServer(new SkyPaddlePayload());
-    }
-
-    private static void sendSubLevelAirPunchPacket(Minecraft minecraft, Player player) {
         // Get position and direction
         Vector3d hitPosition = JOMLConversion.toJOML(player.getEyePosition().add(player.getLookAngle().scale(2.5d)));
         Vector3d hitDirection = JOMLConversion.toJOML(player.getLookAngle());
 
-        // Validate values
+        // Check player permissions
         Level level = player.level();
         if (minecraft.gameMode == null ||
-            player.blockActionRestricted(level, BlockPos.containing(hitPosition.x, hitPosition.y, hitPosition.z), minecraft.gameMode.getPlayerMode()) ||
-            player.getCooldowns().isOnCooldown(player.getMainHandItem().getItem())
+            player.blockActionRestricted(level, BlockPos.containing(hitPosition.x, hitPosition.y, hitPosition.z), minecraft.gameMode.getPlayerMode())
         ) return;
+        if (player.getCooldowns().isOnCooldown(player.getMainHandItem().getItem())) return;
+        if (!(player.onGround() || player.isInWater() || player.getAbilities().flying || player.onClimbable())) return;
 
-        // Get sublevels
-        SubLevel targetSubLevel = Sable.HELPER.getContaining(level, hitPosition);
-        SubLevel trackingSubLevel = Sable.HELPER.getTrackingSubLevel(player);
-        if (targetSubLevel == trackingSubLevel || trackingSubLevel == null) return;
-        trackingSubLevel.lastPose().transformNormalInverse(hitDirection); // Global -> Local
 
-        // Send packet
-        PacketDistributor.sendToServer(new SubLevelAirPunchPayload(hitDirection));
+        // Dude Sables are so cool
+        PacketDistributor.sendToServer(new SubLevelAirPunchPayload(hitPosition, hitDirection));
+
+        // Tell server that we lost the baby
+        PacketDistributor.sendToServer(new SkyPaddlePayload());
     }
 }

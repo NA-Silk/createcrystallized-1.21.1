@@ -180,7 +180,6 @@ public class AerolitePickaxeItemEntity extends AbstractArrow {
         this.drop();
     }
 
-
     /// RENDERING
     // Having to reinvent interpolated because Sable has one tiny lil baby lil stupid bug in it
     public Vector3f getPreviousVelocity() {

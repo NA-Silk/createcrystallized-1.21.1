@@ -162,9 +162,19 @@
   "block.createcrystallized.amber_oscillite_block.tooltip.summary": "Ponders WIP! this description is temporary.",
   "block.createcrystallized.amber_oscillite_block.tooltip.condition1": "When Placed on Simulated Contraptions",
   "block.createcrystallized.amber_oscillite_block.tooltip.behaviour1": "_stabilizes_ contraptions by trying to normalize them to _90° rotations_.",
-
-
   "createcrystallized.amber_oscillite_block.goggles_tooltip.0": "§3 Normalizing §8(90°)",
+
+  "item.createcrystallized.densite_emulsion_bucket.tooltip.summary": "Ponders WIP! this description is temporary.",
+  "item.createcrystallized.densite_emulsion_bucket.tooltip.condition1": "When exposed to ice",
+  "item.createcrystallized.densite_emulsion_bucket.tooltip.behaviour1": "Crystallizes into _Densite_",
+
+  "item.createcrystallized.propulsite_flurry_bucket.tooltip.summary": "Ponders WIP! this description is temporary.",
+  "item.createcrystallized.propulsite_flurry_bucket.tooltip.condition1": "Fans or propellers",
+  "item.createcrystallized.propulsite_flurry_bucket.tooltip.behaviour1": "Crystallizes into _Propulsite_",
+
+  "item.createcrystallized.oscillite_suspension_bucket.tooltip.summary": "Ponders WIP! this description is temporary.",
+  "item.createcrystallized.oscillite_suspension_bucket.tooltip.condition1": "When exposed to vibrations",
+  "item.createcrystallized.oscillite_suspension_bucket.tooltip.behaviour1": "Crystallizes into _Oscillite_",
 
   "item.createcrystallized.densite_core.tooltip.summary": "A heavily compressed cube of Densite.",
   "item.createcrystallized.densite_core.tooltip.condition1": "",
@@ -242,12 +252,6 @@
   "advancement.createcrystallized.out_of_thin_air.description": "Pump from high above the clouds with a Fluid Pump",
   "advancement.createcrystallized.gas_station_jungle_juice.title": "Gas Station Jungle Juice",
   "advancement.createcrystallized.gas_station_jungle_juice.description": "Obtain a bucket of every Physics Block in its liquid form. Grab your Straw\n§7(Hidden Advancement)",
-  "advancement.createcrystallized.bellowing_buckets.title": "Bellowing Buckets",
-  "advancement.createcrystallized.bellowing_buckets.description": "Obtain a bucket of Oscillite Suspension, which can be Crystallized into Oscillite by exposing it to loud sounds and vibrations",
-  "advancement.createcrystallized.is_it_staring_back.title": "Is it Staring Back...?",
-  "advancement.createcrystallized.is_it_staring_back.description": "Obtain a bucket of Densite Emulsion, which can be Crystallized into Densite by placing cold blocks adjacent to it.",
-  "advancement.createcrystallized.turbulence_distilled.title": "Turbulence Distilled",
-  "advancement.createcrystallized.turbulence_distilled.description": "Obtain a bucket of Propulsite Flurry, which can be Crystallized into Propulsite by striking it with lightning",
   "advancement.createcrystallized.mass_production.title": "Mass Production",
   "advancement.createcrystallized.mass_production.description": "Crystallize Densite Emulsion into Densite, a block that gets heavier when powered",
   "advancement.createcrystallized.a_stable_arrangement.title": "A Sable Arrangement",

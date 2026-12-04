@@ -54,7 +54,8 @@ public class AerolitePickaxeItemEntityRenderer extends EntityRenderer<AerolitePi
 
         // Compute current roll (perpendicular to forward, roll should point to world-up)
         Vector3f currentRoll = new Vector3f(ROLL_AXIS).rotate(alignment);
-        if (Math.abs(worldUp.dot(direction)) > 0.999f) worldUp.set(currentRoll); // Handle parallel world-up and direction
+        // Handle parallel world-up and direction
+        if (Math.abs(worldUp.dot(direction)) > 0.999f) worldUp.set(currentRoll); // Price is right ahh number // Why??
 
         // Compute angle between current roll and world-up (desired roll)
         float rollOffset = (float) Math.atan2(                       // atan2(0, 1) = 0

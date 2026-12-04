@@ -53,7 +53,7 @@ public final class ModFluids {
         Optional.of(ModParticleTypes.DENSITE_PARTICLES),
         Optional.of(() -> SoundEvents.ENDER_EYE_DEATH),
         true,
-        "mass_production"
+        "did_you_drop_it_in_dirt"
     );
     public static final FluidEntry<TransformBaseFlowingFluid.Flowing> DENSITE_EMULSION = REGISTRATE.fluid(
         "densite_emulsion",
@@ -102,7 +102,7 @@ public final class ModFluids {
         Optional.of(ModParticleTypes.PROPULSITE_PARTICLES),
         Optional.of(() -> SoundEvents.GLASS_PLACE),
         true,
-        "motion_made_manifest"
+        "motion_made_mauve"
     );
     public static final FluidEntry<TransformBaseFlowingFluid.Flowing> PROPULSITE_FLURRY = REGISTRATE.fluid(
         "propulsite_flurry",
@@ -138,7 +138,7 @@ public final class ModFluids {
         Optional.of(() -> ParticleTypes.SCULK_SOUL),
         Optional.of(() -> SoundEvents.GLASS_PLACE),
         true,
-        "a_stable_arrangement"
+        "a_change_of_frequency"
     );
     public static final FluidEntry<TransformBaseFlowingFluid.Flowing> OSCILLITE_SUSPENSION = REGISTRATE.fluid(
         "oscillite_suspension",

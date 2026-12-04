@@ -232,48 +232,82 @@
 
   "advancement.createcrystallized.welcome.title": "Create Crystallized",
   "advancement.createcrystallized.welcome.description": "Simulated Curiosities",
+
   "advancement.createcrystallized.high_velocity_metals.title": "High-Velocity Metals",
   "advancement.createcrystallized.high_velocity_metals.description": "Mine Aerolite and survive the associated Kinetics",
+
   "advancement.createcrystallized.crystalline_alloys.title": "Crystalline Alloys",
   "advancement.createcrystallized.crystalline_alloys.description": "Obtain a Chora Ingot, A unique alloy with unusual applications",
+
   "advancement.createcrystallized.high_velocity_equipment.title": "High Velocity Equipment",
   "advancement.createcrystallized.high_velocity_equipment.description": "Fwoosh! Create any Aerolite Tool, capable of all sorts of powerful physics feats.\n§7(Dont tell anyone but the shovel is our favorite) ",
+
   "advancement.createcrystallized.break_the_ballot.title": "Break The Ballot",
   "advancement.createcrystallized.break_the_ballot.description": "Show that you didn't vote for option B with the thrown attack of an Aerolite Pickaxe.\n§7(Hidden Advancement)",
+
   "advancement.createcrystallized.sonic_shards.title": "Sonic Shards",
   "advancement.createcrystallized.sonic_shards.description": "Harvest a fully grown Echo Cluster, a strange crystal that grows on Sculk-infected Budding Amethyst",
+
   "advancement.createcrystallized.the_chora_age.title": "The Chora Age",
   "advancement.createcrystallized.the_chora_age.description": "Obtain a Chora Casing, an advanced housing that can make Specialized Physics Blocks safe for transport",
+
   "advancement.createcrystallized.handle_with_care.title": "Handle With Care",
   "advancement.createcrystallized.handle_with_care.description": "Contain a Specialized Physics Block, making it safe to break and transport",
+
   "advancement.createcrystallized.TFITSOFE.title": "The Fluid In The Sea Of The End",
   "advancement.createcrystallized.TFITSOFE.description": "Pump from far below the End Islands with a Fluid Pump",
+
   "advancement.createcrystallized.out_of_thin_air.title": "Out of Thin Air",
   "advancement.createcrystallized.out_of_thin_air.description": "Pump from high above the clouds with a Fluid Pump",
+
   "advancement.createcrystallized.gas_station_jungle_juice.title": "Gas Station Jungle Juice",
-  "advancement.createcrystallized.gas_station_jungle_juice.description": "Obtain a bucket of every Physics Block in its liquid form. Grab your Straw\n§7(Hidden Advancement)",
+  "advancement.createcrystallized.gas_station_jungle_juice.description": "Obtain a bucket of every Physics Block in its liquid form. Grab your Straw.\n§7(Hidden Advancement)",
+
   "advancement.createcrystallized.mass_production.title": "Mass Production",
   "advancement.createcrystallized.mass_production.description": "Crystallize Densite Emulsion into Densite, a block that gets heavier when powered",
+
+  "advancement.createcrystallized.DYDIND.title": "Did You Drop It In Dirt?",
+  "advancement.createcrystallized.DYDIND.description": "Crystallize Densite Emulsion into Umber Densite using Blue Ice.\n§7(Hidden Advancement)",
+
   "advancement.createcrystallized.a_stable_arrangement.title": "A Sable Arrangement",
   "advancement.createcrystallized.a_stable_arrangement.description": "Crystallize Oscillite Suspension into Oscillite, a block that can help stabilize Simulated Contraptions",
+
+  "advancement.createcrystallized.a_change_of_frequency.title": "A Change Of Frequency",
+  "advancement.createcrystallized.a_change_of_frequency.description": "Crystallize Oscillite Suspension into Amber Oscillite by exposing it to the Warden's blast or the Oscillite Cannon.\n§7(Hidden Advancement)",
+
   "advancement.createcrystallized.motion_made_manifest.title": "Motion Made Manifest",
   "advancement.createcrystallized.motion_made_manifest.description": "Crystallize Propulsite Flurry into Propulsite, a weightless block that doesn't like to remain motionless...",
+
+  "advancement.createcrystallized.motion_made_mauve.title": "Motion Made Mauve",
+  "advancement.createcrystallized.motion_made_mauve.description": "Crystallize Propulsite Flurry into Lavender Propulsite by using a very high rpm fan.\n§7(Hidden Advancement)",
+
   "advancement.createcrystallized.a_friend_of_sorts.title": "A Friend of Sorts",
   "advancement.createcrystallized.a_friend_of_sorts.description": "Obtain a square friend, ready to help you with your Simulated adventures\n§7(Hidden Advancement)",
+
   "advancement.createcrystallized.uncased_aesthetics.title": "Uncased Aesthetics",
   "advancement.createcrystallized.uncased_aesthetics.description": "Strip an Encased Physics Block with a Wrench and obtain the newly reformed Chora Casing",
+
   "advancement.createcrystallized.event_horizon.title": "Event Horizon",
   "advancement.createcrystallized.event_horizon.description": "Obtain a Densite Well, a device able to pull in Simulated Contraptions",
+
   "advancement.createcrystallized.zero_to_sixty.title": "Zero to Sixty(ish)",
   "advancement.createcrystallized.zero_to_sixty.description": "Obtain a Propulsite Thruster, a device able to store velocity and convert it to a burst of Thrust",
+
   "advancement.createcrystallized.sound_investment.title": "A Sound Investment",
   "advancement.createcrystallized.sound_investment.description": "Obtain an Oscillite Cannon, a terrifying device that absorbs nearby Echo Clusters to charge a devastating sonic blast",
+
   "advancement.createcrystallized.physics_cubed.title": "Physics³",
   "advancement.createcrystallized.physics_cubed.description": "Crystallize all four unique Physics Blocks. The laws of the universe could never stop you!\n§7(Hidden Advancement)",
+
+  "advancement.createcrystallized.physics_x.title": "Physics∞",
+  "advancement.createcrystallized.physics_x.description": "Crystallize all four unique Physics Blocks and their alternate colors. The laws of the universe could never stop you, now in your favorite color!\n§7(Hidden Advancement)",
+
   "advancement.createcrystallized.hair_of_the_dog.title": "Hair of the Dog",
   "advancement.createcrystallized.hair_of_the_dog.description": "Give the Warden a taste of its own medicine\n§7(Hidden Advancement)",
+
   "advancement.createcrystallized.crystal_cremation.title": "Crystal Cremation",
   "advancement.createcrystallized.crystal_cremation.description": "Get Obliterated by the Propulsite Thrusters backblast. Maybe take a few steps back next time...\n§7(Hidden Advancement)",
+
   "advancement.createcrystallized.angry_densite.title": "Heaviest Matter In The Universe",
   "advancement.createcrystallized.angry_densite.description": "Create a mass of Densite over 512 blocks and watch it overload. that's over 8100kpg while powered!\n§7(Hidden Advancement)"
 }

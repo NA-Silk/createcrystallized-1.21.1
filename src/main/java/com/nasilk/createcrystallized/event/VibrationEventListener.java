@@ -1,9 +1,9 @@
 package com.nasilk.createcrystallized.event;
 
 import com.nasilk.createcrystallized.CreateCrystallized;
+import com.nasilk.createcrystallized.util.setting.FluidTransform;
 import com.nasilk.createcrystallized.fluid.flowing.TransformBaseFlowingFluid;
-import com.nasilk.createcrystallized.util.setting.FluidTransformSettings;
-import com.nasilk.createcrystallized.util.type.FluidTransformTriggerType;
+import com.nasilk.createcrystallized.util.type.FluidTransformTrigger;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
@@ -30,7 +30,7 @@ public class VibrationEventListener {
         if (event.getLevel() instanceof ServerLevel level) {
             if (!level.getServer().isSameThread()) return;
 
-            // Get the frequency from the Holder<GameEvent>
+            // Get the value from the Holder<GameEvent>
             Holder<GameEvent> gameEvent = event.getVanillaEvent();
             if (!gameEvent.is(GameEventTags.VIBRATIONS)) return;
             int frequency = VibrationSystem.getGameEventFrequency(gameEvent);
@@ -42,8 +42,8 @@ public class VibrationEventListener {
         // Iterate over sections to find fluids
         boolean hasFluid = false;
         for (BlockPos sectionPos : BlockPos.betweenClosed(
-                (vibrationPos.getX() - MAX_RADIUS) >> 4, (vibrationPos.getY() - MAX_RADIUS) >> 4, (vibrationPos.getZ() - MAX_RADIUS) >> 4,
-                (vibrationPos.getX() + MAX_RADIUS) >> 4, (vibrationPos.getY() + MAX_RADIUS) >> 4, (vibrationPos.getZ() + MAX_RADIUS) >> 4
+            (vibrationPos.getX() - MAX_RADIUS) >> 4, (vibrationPos.getY() - MAX_RADIUS) >> 4, (vibrationPos.getZ() - MAX_RADIUS) >> 4,
+            (vibrationPos.getX() + MAX_RADIUS) >> 4, (vibrationPos.getY() + MAX_RADIUS) >> 4, (vibrationPos.getZ() + MAX_RADIUS) >> 4
         )) {
             // Get chunk
             LevelChunk chunk = level.getChunkSource().getChunkNow(sectionPos.getX(), sectionPos.getZ());
@@ -69,8 +69,8 @@ public class VibrationEventListener {
     private static void vibrationEventSection(ServerLevel level, BlockPos vibrationPos, int frequency, Holder<GameEvent> gameEvent) {
         // Iterate over blocks
         for (BlockPos pos : BlockPos.betweenClosed(
-                vibrationPos.offset(-MAX_RADIUS, -MAX_RADIUS, -MAX_RADIUS),
-                vibrationPos.offset(MAX_RADIUS, MAX_RADIUS, MAX_RADIUS)
+            vibrationPos.offset(-MAX_RADIUS, -MAX_RADIUS, -MAX_RADIUS),
+            vibrationPos.offset(MAX_RADIUS, MAX_RADIUS, MAX_RADIUS)
         )) {
             // Get fluid state and run vibration logic
             FluidState state = level.getFluidState(pos);
@@ -80,16 +80,10 @@ public class VibrationEventListener {
                     (gameEvent.value() == GameEvent.BLOCK_PLACE.value() || gameEvent.value() == GameEvent.FLUID_PLACE.value())
                 ) continue;
 
-                // Get settings for current TransformBaseFlowingFluid fluid
-                for (FluidTransformSettings settings : fluid.getSettingsList()) {
-                    // Skip if vibration is not required for this fluid
-                    if (!settings.vibrationSettings().requireVibration()) continue;
-
-                    // Check if the vibration is in the fluid radius and if the frequency matches
-                    if (pos.closerThan(vibrationPos, settings.vibrationSettings().radius() + 0.5d) &&
-                        frequency >= settings.vibrationSettings().minimumFrequency()
-                    ) fluid.tryEventTransform(level, pos, state, FluidTransformTriggerType.VIBRATION, settings);
-                }
+                // Try transformations for current TransformBaseFlowingFluid fluid
+                fluid.tryTransform(new FluidTransform.Context(
+                    level, pos, state, FluidTransformTrigger.VIBRATION, vibrationPos, frequency
+                ));
             }
         }
     }

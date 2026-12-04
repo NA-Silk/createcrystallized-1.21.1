@@ -10,6 +10,7 @@
     "ItemApplicationAdvancementsMixin",
     "OpenEndedPipeMixin",
     "SculkVeinBlockMixin",
+    "SonicBoomFluidTransformationMixin",
     "TreeGetterAccessor"
   ],
   "injectors": {

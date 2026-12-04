@@ -1,7 +1,7 @@
 package com.nasilk.createcrystallized.util.type;
 
-public enum FluidTransformTriggerType {
+public enum FluidTransformTrigger {
     RANDOM_TICK,
-    LIGHTNING,
-    VIBRATION
+    VIBRATION,
+    WARDEN
 }

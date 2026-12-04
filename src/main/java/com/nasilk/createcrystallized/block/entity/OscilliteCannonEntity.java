@@ -3,9 +3,12 @@ package com.nasilk.createcrystallized.block.entity;
 import com.nasilk.createcrystallized.block.behavior.OscilliteCannonBehavior;
 import com.nasilk.createcrystallized.block.custom.OscilliteCannonBlock;
 import com.nasilk.createcrystallized.common.ModDamageTypes;
+import com.nasilk.createcrystallized.fluid.flowing.TransformBaseFlowingFluid;
 import com.nasilk.createcrystallized.network.payload.OscilliteCannonBeamPayload;
 import com.nasilk.createcrystallized.util.helper.AdvancementHelper;
 import com.nasilk.createcrystallized.util.helper.CCLangHelper;
+import com.nasilk.createcrystallized.util.setting.FluidTransform;
+import com.nasilk.createcrystallized.util.type.FluidTransformTrigger;
 import com.nasilk.createcrystallized.util.type.TickState;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import dev.ryanhcode.sable.Sable;
@@ -34,6 +37,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Vector3d;
@@ -248,6 +252,7 @@ public class OscilliteCannonEntity extends BlockEntity implements IHaveGoggleInf
             /// Check non-sublevel blocks
             cache.mutablePos.set(currentX, currentY, currentZ);
             blockState = level.getBlockState(cache.mutablePos);
+            handleOscilliteSuspension(level, cache.mutablePos, blockState);
             if (!(blockState.isAir() || blockState.canBeReplaced() || tryPierceBlock(level, cache.mutablePos, blockState))) return t;
 
             /// Check sublevel blocks
@@ -270,6 +275,7 @@ public class OscilliteCannonEntity extends BlockEntity implements IHaveGoggleInf
                     // Check and try to destroy block
                     cache.mutablePos.set(cache.localBeamPosition.x, cache.localBeamPosition.y, cache.localBeamPosition.z);
                     blockState = level.getBlockState(cache.mutablePos);
+                    handleOscilliteSuspension(level, cache.mutablePos, blockState);
                     if (blockState.isAir() || blockState.canBeReplaced() || tryPierceBlock(level, cache.mutablePos, blockState)) continue;
 
                     // Apply knockback to surviving block
@@ -313,6 +319,18 @@ public class OscilliteCannonEntity extends BlockEntity implements IHaveGoggleInf
             return false;
         }
         return false;
+    }
+
+    // I guess this goes here now
+    private void handleOscilliteSuspension(ServerLevel level, BlockPos blockPos, BlockState blockState) {
+        // Get fluid state and run hit logic
+        FluidState state = blockState.getFluidState();
+        if (state.getType() instanceof TransformBaseFlowingFluid fluid) {
+            // Try transformations for current TransformBaseFlowingFluid fluid
+            fluid.tryTransform(new FluidTransform.Context(
+                level, blockPos, state, FluidTransformTrigger.WARDEN, blockPos, 0
+            ));
+        }
     }
 
     private void pushAndDamageEntity(Entity entity, double range, ServerLevel level, Cache cache) {

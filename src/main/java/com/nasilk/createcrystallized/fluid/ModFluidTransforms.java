@@ -40,16 +40,16 @@ public final class ModFluidTransforms {
     /// PROPULSITE FLURRY
     public static final FluidTransform PROPULSITE_SETTINGS = new FluidTransform(
         context ->
-                context.trigger() == FluidTransformTrigger.AIR_CURRENT &&
+                context.trigger() == FluidTransformTrigger.AIR_CURRENT && // Crystalize works on push AND pull, suppose its fine, just something to note.
                 context.state().isSource() &&
                 context.level().getRandom().nextFloat() < 0.1f &&
-                context.value() >= 0 &&
-                context.value() <= 16, // TODO Tune speed
+                context.value() >= 32 &&
+                context.value() <= 257,
         ModBlocks.PROPULSITE_BLOCK,
         Optional.of(ModParticleTypes.PROPULSITE_PARTICLES),
         Optional.of(() -> SoundEvents.GLASS_PLACE),
         true,
-        "motion_made_manifest"
+        "motion_made_manifest" //FIXME does not pop advancement on innitial crystalize, chain crystalize still pops it
     );
 
     public static final FluidTransform LAVENDER_PROPULSITE_SETTINGS = new FluidTransform(
@@ -57,12 +57,12 @@ public final class ModFluidTransforms {
                 context.trigger() == FluidTransformTrigger.AIR_CURRENT &&
                 context.state().isSource() &&
                 context.level().getRandom().nextFloat() < 0.1f &&
-                context.value() > 16, // TODO Tune speed
-        ModBlocks.LAVENDER_PROPULSITE_BLOCK,
+                context.value() >= 258, //
+            ModBlocks.LAVENDER_PROPULSITE_BLOCK,
         Optional.of(ModParticleTypes.LAVENDER_PROPULSITE_PARTICLES),
         Optional.of(() -> SoundEvents.GLASS_PLACE),
         true,
-        "motion_made_mauve"
+        "motion_made_mauve" //FIXME does not pop advancement  on innitial crystalize, chain crystalize still pops it
     );
 
     /// OSCILLITE SUSPENSION
@@ -88,6 +88,6 @@ public final class ModFluidTransforms {
         Optional.of(() -> ParticleTypes.SCULK_SOUL),
         Optional.of(() -> SoundEvents.GLASS_PLACE),
         true,
-        "a_change_of_frequency"
+        "a_change_of_frequency" //FIXME does not pop advancement on innitial crystalize, chain crystalize still pops it
     );
 }

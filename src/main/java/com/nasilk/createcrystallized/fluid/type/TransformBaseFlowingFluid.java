@@ -1,9 +1,9 @@
-package com.nasilk.createcrystallized.fluid.flowing;
+package com.nasilk.createcrystallized.fluid.type;
 
 import com.nasilk.createcrystallized.event.TaskEventScheduler;
-import com.nasilk.createcrystallized.util.setting.FluidTransform;
+import com.nasilk.createcrystallized.fluid.transform.FluidTransform;
 import com.nasilk.createcrystallized.util.helper.AdvancementHelper;
-import com.nasilk.createcrystallized.util.type.FluidTransformTrigger;
+import com.nasilk.createcrystallized.fluid.transform.FluidTransformTrigger;
 import com.simibubi.create.foundation.utility.BlockHelper;
 import dev.eriksonn.aeronautics.index.AeroTags;
 import net.minecraft.core.BlockPos;

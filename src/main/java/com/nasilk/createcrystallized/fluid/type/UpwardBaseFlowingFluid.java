@@ -1,4 +1,4 @@
-package com.nasilk.createcrystallized.fluid.flowing;
+package com.nasilk.createcrystallized.fluid.type;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

@@ -9,7 +9,7 @@ import com.nasilk.createcrystallized.client.ModSpriteShifts;
 import com.nasilk.createcrystallized.client.renderer.DensiteWellEntityRenderer;
 import com.nasilk.createcrystallized.client.model.DensiteWellCubeModel;
 import com.nasilk.createcrystallized.dummy.ModDummyRegistry;
-import com.nasilk.createcrystallized.fluid.BaseFluidType;
+import com.nasilk.createcrystallized.fluid.type.BaseFluidType;
 import com.nasilk.createcrystallized.fluid.ModFluids;
 import com.nasilk.createcrystallized.item.ModItems;
 import com.nasilk.createcrystallized.client.renderer.ThrownDensiteCoreRenderer;

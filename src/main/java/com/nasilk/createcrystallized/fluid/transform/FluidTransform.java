@@ -1,6 +1,5 @@
-package com.nasilk.createcrystallized.util.setting;
+package com.nasilk.createcrystallized.fluid.transform;
 
-import com.nasilk.createcrystallized.util.type.FluidTransformTrigger;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -26,11 +25,10 @@ public record FluidTransform(
         boolean test(Context context);
     }
 
-    public record Context(ServerLevel level, BlockPos pos, FluidState state, FluidTransformTrigger trigger, BlockPos eventPos, int value) {}
+    public record Context(ServerLevel level, BlockPos pos, FluidState state, FluidTransformTrigger trigger, BlockPos eventPos, float value) {}
 
     /// Helper(s)
     public static boolean isAdjacentTo(Context context, Set<Supplier<Block>> adjacentBlocks) {
-        if (context.trigger != FluidTransformTrigger.RANDOM_TICK) return false;
         ServerLevel level = context.level;
         if (level.getRandom().nextFloat() < 0.25f) return false;
         for (Direction direction : Direction.values()) {

@@ -1,4 +1,4 @@
-package com.nasilk.createcrystallized.fluid;
+package com.nasilk.createcrystallized.fluid.type;
 
 import com.mojang.blaze3d.shaders.FogShape;
 import com.mojang.blaze3d.systems.RenderSystem;

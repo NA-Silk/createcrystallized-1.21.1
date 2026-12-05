@@ -1,9 +1,9 @@
 package com.nasilk.createcrystallized.event;
 
 import com.nasilk.createcrystallized.CreateCrystallized;
-import com.nasilk.createcrystallized.util.setting.FluidTransform;
-import com.nasilk.createcrystallized.fluid.flowing.TransformBaseFlowingFluid;
-import com.nasilk.createcrystallized.util.type.FluidTransformTrigger;
+import com.nasilk.createcrystallized.fluid.transform.FluidTransform;
+import com.nasilk.createcrystallized.fluid.type.TransformBaseFlowingFluid;
+import com.nasilk.createcrystallized.fluid.transform.FluidTransformTrigger;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;

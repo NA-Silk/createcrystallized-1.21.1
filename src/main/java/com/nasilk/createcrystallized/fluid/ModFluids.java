@@ -1,24 +1,18 @@
 package com.nasilk.createcrystallized.fluid;
 
 import com.nasilk.createcrystallized.CreateCrystallized;
-import com.nasilk.createcrystallized.block.ModBlocks;
-import com.nasilk.createcrystallized.common.ModParticleTypes;
-import com.nasilk.createcrystallized.fluid.flowing.TransformBaseFlowingFluid;
-import com.nasilk.createcrystallized.fluid.flowing.UpwardBaseFlowingFluid;
-import com.nasilk.createcrystallized.util.setting.FluidTransform;
-import com.nasilk.createcrystallized.util.type.FluidTransformTrigger;
+import com.nasilk.createcrystallized.fluid.type.BaseFluidType;
+import com.nasilk.createcrystallized.fluid.type.TransformBaseFlowingFluid;
+import com.nasilk.createcrystallized.fluid.type.UpwardBaseFlowingFluid;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.util.entry.FluidEntry;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import org.joml.Vector3f;
 import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import static com.nasilk.createcrystallized.fluid.ModFluidTransforms.*;
 
 public final class ModFluids {
     private static final CreateRegistrate REGISTRATE = CreateCrystallized.getRegistrate();
@@ -39,22 +33,6 @@ public final class ModFluids {
     ).block().build().bucket().build().register();
 
     /// DENSITE EMULSION
-    public static final FluidTransform DENSITE_SETTINGS = new FluidTransform(
-        context -> FluidTransform.isAdjacentTo(context, Set.of(() -> Blocks.ICE, () -> Blocks.PACKED_ICE, () -> Blocks.FROSTED_ICE)),
-        ModBlocks.DENSITE_BLOCK,
-        Optional.of(ModParticleTypes.DENSITE_PARTICLES),
-        Optional.of(() -> SoundEvents.ENDER_EYE_DEATH),
-        true,
-        "mass_production"
-    );
-    public static final FluidTransform UMBER_DENSITE_SETTINGS = new FluidTransform(
-        context -> FluidTransform.isAdjacentTo(context, Set.of(() -> Blocks.BLUE_ICE)),
-        ModBlocks.UMBER_DENSITE_BLOCK,
-        Optional.of(ModParticleTypes.DENSITE_PARTICLES),
-        Optional.of(() -> SoundEvents.ENDER_EYE_DEATH),
-        true,
-        "did_you_drop_it_in_dirt"
-    );
     public static final FluidEntry<TransformBaseFlowingFluid.Flowing> DENSITE_EMULSION = REGISTRATE.fluid(
         "densite_emulsion",
         fluidTexture("densite_emulsion", true),
@@ -88,22 +66,6 @@ public final class ModFluids {
     ).block().build().bucket().build().register();
 
     /// PROPULSITE FLURRY
-    public static final FluidTransform PROPULSITE_SETTINGS = new FluidTransform(
-        context -> false, // TODO Fan/propeller
-        ModBlocks.PROPULSITE_BLOCK,
-        Optional.of(ModParticleTypes.PROPULSITE_PARTICLES),
-        Optional.of(() -> SoundEvents.GLASS_PLACE),
-        true,
-        "motion_made_manifest"
-    );
-    public static final FluidTransform LAVENDER_PROPULSITE_SETTINGS = new FluidTransform(
-        context -> false, // TODO Fan/propeller
-        ModBlocks.LAVENDER_PROPULSITE_BLOCK,
-        Optional.of(ModParticleTypes.PROPULSITE_PARTICLES),
-        Optional.of(() -> SoundEvents.GLASS_PLACE),
-        true,
-        "motion_made_mauve"
-    );
     public static final FluidEntry<TransformBaseFlowingFluid.Flowing> PROPULSITE_FLURRY = REGISTRATE.fluid(
         "propulsite_flurry",
         fluidTexture("propulsite_flurry", true),
@@ -120,26 +82,6 @@ public final class ModFluids {
     ).block().build().bucket().build().register();
 
     /// OSCILLITE SUSPENSION
-    public static final FluidTransform OSCILLITE_SETTINGS = new FluidTransform(
-        context ->
-            context.trigger() == FluidTransformTrigger.VIBRATION &&
-            context.level().getRandom().nextFloat() < 0.1f &&
-            context.pos().closerThan(context.eventPos(), 6.0 + 0.5d) &&
-            context.value() >= 10,
-        ModBlocks.OSCILLITE_BLOCK,
-        Optional.of(() -> ParticleTypes.SCULK_SOUL),
-        Optional.of(() -> SoundEvents.GLASS_PLACE),
-        true,
-        "a_stable_arrangement"
-    );
-    public static final FluidTransform AMBER_OSCILLITE_SETTINGS = new FluidTransform(
-        context -> context.trigger() == FluidTransformTrigger.WARDEN,
-        ModBlocks.AMBER_OSCILLITE_BLOCK,
-        Optional.of(() -> ParticleTypes.SCULK_SOUL),
-        Optional.of(() -> SoundEvents.GLASS_PLACE),
-        true,
-        "a_change_of_frequency"
-    );
     public static final FluidEntry<TransformBaseFlowingFluid.Flowing> OSCILLITE_SUSPENSION = REGISTRATE.fluid(
         "oscillite_suspension",
         fluidTexture("oscillite_suspension", true),

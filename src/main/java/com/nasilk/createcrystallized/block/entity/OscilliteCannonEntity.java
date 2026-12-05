@@ -328,7 +328,7 @@ public class OscilliteCannonEntity extends BlockEntity implements IHaveGoggleInf
         if (state.getType() instanceof TransformBaseFlowingFluid fluid) {
             // Try transformations for current TransformBaseFlowingFluid fluid
             fluid.tryTransform(new FluidTransform.Context(
-                level, blockPos, state, FluidTransformTrigger.WARDEN, blockPos, 0
+                level, blockPos, state, FluidTransformTrigger.WARDEN, worldPosition, 0
             ));
         }
     }

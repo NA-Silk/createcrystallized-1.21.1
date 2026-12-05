@@ -48,7 +48,7 @@ public class SonicBoomFluidTransformationMixin {
                     if (state.getType() instanceof TransformBaseFlowingFluid fluid) {
                         // Try transformations for current TransformBaseFlowingFluid fluid
                         fluid.tryTransform(new FluidTransform.Context(
-                            level, pos, state, FluidTransformTrigger.WARDEN, pos, 0
+                            level, pos, state, FluidTransformTrigger.WARDEN, owner.getOnPos(), 0
                         ));
                         return;
                     }

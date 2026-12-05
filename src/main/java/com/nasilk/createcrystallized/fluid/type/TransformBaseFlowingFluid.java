@@ -94,6 +94,7 @@ public abstract class TransformBaseFlowingFluid extends BaseFlowingFluid {
                 1.0f, 1.0f
             )
         );
+        AdvancementHelper.hitEmWithTheOlSwitcheroo(level, pos, transformation.advancementID());
 
         // Tell nearby same-type fluids to begin catalyzing
         if (transformation.chainCatalyzes()) {
@@ -109,7 +110,6 @@ public abstract class TransformBaseFlowingFluid extends BaseFlowingFluid {
                         () -> {
                             if (level.isLoaded(targetPos)) {
                                 performTransformation(level, targetPos, transformation);
-                                AdvancementHelper.hitEmWithTheOlSwitcheroo(level, targetPos, transformation.advancementID());
                             }
                         }
                     );

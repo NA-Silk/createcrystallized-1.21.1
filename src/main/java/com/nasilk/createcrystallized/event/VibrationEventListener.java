@@ -32,13 +32,36 @@ public class VibrationEventListener {
 
             // Get the value from the Holder<GameEvent>
             Holder<GameEvent> gameEvent = event.getVanillaEvent();
-            if (!gameEvent.is(GameEventTags.VIBRATIONS)) return;
+
+            // Blacklist of unaccepted sounds, more robust than the previous frequency system
+            if (
+                !gameEvent.is(GameEventTags.VIBRATIONS) ||
+                GameEvent.STEP.is(gameEvent) ||
+                GameEvent.SWIM.is(gameEvent) ||
+                GameEvent.FLAP.is(gameEvent) ||
+                GameEvent.SPLASH.is(gameEvent) ||
+                GameEvent.HIT_GROUND.is(gameEvent) ||
+                GameEvent.ITEM_INTERACT_FINISH.is(gameEvent) ||
+                GameEvent.ENTITY_ACTION.is(gameEvent) ||
+                GameEvent.ENTITY_MOUNT.is(gameEvent) ||
+                GameEvent.ENTITY_DISMOUNT.is(gameEvent) ||
+                GameEvent.BLOCK_PLACE.is(gameEvent) ||
+                GameEvent.FLUID_PLACE.is(gameEvent) ||
+                GameEvent.FLUID_PICKUP.is(gameEvent) ||
+                GameEvent.ENTITY_PLACE.is(gameEvent) ||
+                GameEvent.BLOCK_DESTROY.is(gameEvent) ||
+                GameEvent.ELYTRA_GLIDE.is(gameEvent)
+            ) return;
+
+            // Get vibration frequency
             int frequency = VibrationSystem.getGameEventFrequency(gameEvent);
-            if (frequency > 2) vibrationEventLevel(level, BlockPos.containing(event.getEventPosition()), frequency, gameEvent);
+
+            vibrationEventLevel(level, BlockPos.containing(event.getEventPosition()), frequency
+            );
         }
     }
 
-    private static void vibrationEventLevel(ServerLevel level, BlockPos vibrationPos, int frequency, Holder<GameEvent> gameEvent) {
+    private static void vibrationEventLevel(ServerLevel level, BlockPos vibrationPos, int frequency) {
         // Iterate over sections to find fluids
         boolean hasFluid = false;
         for (BlockPos sectionPos : BlockPos.betweenClosed(
@@ -63,10 +86,10 @@ public class VibrationEventListener {
         }
 
         // Run fluidState checks if correct fluids are found
-        if (hasFluid) vibrationEventSection(level, vibrationPos, frequency, gameEvent);
+        if (hasFluid) vibrationEventSection(level, vibrationPos, frequency);
     }
 
-    private static void vibrationEventSection(ServerLevel level, BlockPos vibrationPos, int frequency, Holder<GameEvent> gameEvent) {
+    private static void vibrationEventSection(ServerLevel level, BlockPos vibrationPos, int frequency) {
         // Iterate over blocks
         for (BlockPos pos : BlockPos.betweenClosed(
             vibrationPos.offset(-MAX_RADIUS, -MAX_RADIUS, -MAX_RADIUS),
@@ -75,10 +98,6 @@ public class VibrationEventListener {
             // Get fluid state and run vibration logic
             FluidState state = level.getFluidState(pos);
             if (state.getType() instanceof TransformBaseFlowingFluid fluid) {
-                // Skip self-triggering on placement.
-                if (pos.equals(vibrationPos) &&
-                    (gameEvent.value() == GameEvent.BLOCK_PLACE.value() || gameEvent.value() == GameEvent.FLUID_PLACE.value())
-                ) continue;
 
                 // Try transformations for current TransformBaseFlowingFluid fluid
                 fluid.tryTransform(new FluidTransform.Context(

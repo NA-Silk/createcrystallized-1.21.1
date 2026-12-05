@@ -31,7 +31,7 @@ public final class ModFluidTransforms {
                 context.state().isSource() &&
                 FluidTransform.isAdjacentTo(context, Set.of(() -> Blocks.BLUE_ICE)),
         ModBlocks.UMBER_DENSITE_BLOCK,
-        Optional.of(ModParticleTypes.DENSITE_PARTICLES),
+        Optional.of(ModParticleTypes.UMBER_DENSITE_PARTICLES),
         Optional.of(() -> SoundEvents.ENDER_EYE_DEATH),
         true,
         "did_you_drop_it_in_dirt"
@@ -59,7 +59,7 @@ public final class ModFluidTransforms {
                 context.level().getRandom().nextFloat() < 0.1f &&
                 context.value() > 16, // TODO Tune speed
         ModBlocks.LAVENDER_PROPULSITE_BLOCK,
-        Optional.of(ModParticleTypes.PROPULSITE_PARTICLES),
+        Optional.of(ModParticleTypes.LAVENDER_PROPULSITE_PARTICLES),
         Optional.of(() -> SoundEvents.GLASS_PLACE),
         true,
         "motion_made_mauve"

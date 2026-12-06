@@ -12,7 +12,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.gameevent.vibrations.VibrationSystem;
 import net.minecraft.world.level.material.FluidState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -26,16 +25,16 @@ public class VibrationEventListener {
 
     @SubscribeEvent
     public static void onVanillaGameEvent(VanillaGameEvent event) {
+        // Get the value from the Holder<GameEvent>
+        Holder<GameEvent> gameEvent = event.getVanillaEvent();
+        if (!gameEvent.is(GameEventTags.VIBRATIONS)) return;
+
         // Skip off-thread worldgen events
         if (event.getLevel() instanceof ServerLevel level) {
             if (!level.getServer().isSameThread()) return;
 
-            // Get the value from the Holder<GameEvent>
-            Holder<GameEvent> gameEvent = event.getVanillaEvent();
-
             // Blacklist of unaccepted sounds, more robust than the previous frequency system
-            if (!gameEvent.is(GameEventTags.VIBRATIONS) ||
-                GameEvent.STEP.is(gameEvent) ||
+            if (GameEvent.STEP.is(gameEvent) ||
                 GameEvent.SWIM.is(gameEvent) ||
                 GameEvent.FLAP.is(gameEvent) ||
                 GameEvent.SPLASH.is(gameEvent) ||
@@ -53,11 +52,11 @@ public class VibrationEventListener {
             ) return;
 
             // Get vibration frequency and trigger level stage
-            vibrationEventLevel(level, BlockPos.containing(event.getEventPosition()), VibrationSystem.getGameEventFrequency(gameEvent));
+            vibrationEventLevel(level, BlockPos.containing(event.getEventPosition()));
         }
     }
 
-    private static void vibrationEventLevel(ServerLevel level, BlockPos vibrationPos, int frequency) {
+    private static void vibrationEventLevel(ServerLevel level, BlockPos vibrationPos) {
         // Iterate over sections to find fluids
         boolean hasFluid = false;
         for (BlockPos sectionPos : BlockPos.betweenClosed(
@@ -82,10 +81,10 @@ public class VibrationEventListener {
         }
 
         // Run fluidState checks on section if correct fluids are found
-        if (hasFluid) vibrationEventSection(level, vibrationPos, frequency);
+        if (hasFluid) vibrationEventSection(level, vibrationPos);
     }
 
-    private static void vibrationEventSection(ServerLevel level, BlockPos vibrationPos, int frequency) {
+    private static void vibrationEventSection(ServerLevel level, BlockPos vibrationPos) {
         // Iterate over blocks
         for (BlockPos pos : BlockPos.betweenClosed(
             vibrationPos.offset(-MAX_RADIUS, -MAX_RADIUS, -MAX_RADIUS),
@@ -96,7 +95,7 @@ public class VibrationEventListener {
             if (state.getType() instanceof TransformBaseFlowingFluid fluid) {
                 // Try transformations for current TransformBaseFlowingFluid fluid
                 fluid.tryTransform(new FluidTransform.Context(
-                    level, pos, state, FluidTransformTrigger.VIBRATION, vibrationPos, frequency
+                    level, pos, state, FluidTransformTrigger.VIBRATION, vibrationPos, 0
                 ));
             }
         }

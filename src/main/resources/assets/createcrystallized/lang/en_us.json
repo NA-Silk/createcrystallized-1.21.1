@@ -166,14 +166,14 @@
 
   "item.createcrystallized.densite_emulsion_bucket.tooltip.summary": "Ponders WIP! this description is temporary.",
   "item.createcrystallized.densite_emulsion_bucket.tooltip.condition1": "When exposed to ice",
-  "item.createcrystallized.densite_emulsion_bucket.tooltip.behaviour1": "Crystallizes into _Densite_",
+  "item.createcrystallized.densite_emulsion_bucket.tooltip.behaviour1": "_Slowly_ crystallizes into _Densite_",
 
   "item.createcrystallized.propulsite_flurry_bucket.tooltip.summary": "Ponders WIP! this description is temporary.",
-  "item.createcrystallized.propulsite_flurry_bucket.tooltip.condition1": "When exposed fans or propellers",
+  "item.createcrystallized.propulsite_flurry_bucket.tooltip.condition1": "When exposed to fan currents",
   "item.createcrystallized.propulsite_flurry_bucket.tooltip.behaviour1": "Crystallizes into _Propulsite_",
 
   "item.createcrystallized.oscillite_suspension_bucket.tooltip.summary": "Ponders WIP! this description is temporary.",
-  "item.createcrystallized.oscillite_suspension_bucket.tooltip.condition1": "When exposed to vibrations",
+  "item.createcrystallized.oscillite_suspension_bucket.tooltip.condition1": "When exposed to most vibrations",
   "item.createcrystallized.oscillite_suspension_bucket.tooltip.behaviour1": "Crystallizes into _Oscillite_",
 
   "item.createcrystallized.densite_core.tooltip.summary": "A heavily compressed cube of Densite.",

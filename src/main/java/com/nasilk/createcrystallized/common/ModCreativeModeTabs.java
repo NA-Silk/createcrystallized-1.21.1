@@ -110,6 +110,9 @@ public final class ModCreativeModeTabs {
         registerItem(ModItems.AEROLITE_SHOVEL);
         registerItem(ModItems.AEROLITE_HOE);
 
+        // Shimmerglass Items
+        registerItem(ModItems.SHIMMERGLASS_ROD);
+
         // Fluid Buckets
         registerFluid(ModFluids.VOID_SEA_SLURRY);
         registerFluid(ModFluids.DENSITE_EMULSION);
@@ -124,9 +127,6 @@ public final class ModCreativeModeTabs {
         registerBlock(ModBlocks.LARGE_ECHO_CRYSTAL_BUD);
         registerBlock(ModBlocks.MEDIUM_ECHO_CRYSTAL_BUD);
         registerBlock(ModBlocks.SMALL_ECHO_CRYSTAL_BUD);
-
-        // Shimmerglass Items
-        registerItem(ModItems.SHIMMERGLASS_ROD);
 
         // Special Blocks ლ(⸌ᨓ⸍ლ) ᵐʸ ˢᵒⁿ
         registerBlock(ModBlocks.PEBBLE);

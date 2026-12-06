@@ -40,7 +40,7 @@ public final class ModFluidTransforms {
     /// PROPULSITE FLURRY
     public static final FluidTransform PROPULSITE_SETTINGS = new FluidTransform(
         context ->
-                context.trigger() == FluidTransformTrigger.AIR_CURRENT && // Crystallize works on push AND pull, suppose its fine, just something to note.
+                context.trigger() == FluidTransformTrigger.AIR_CURRENT &&
                 context.state().isSource() &&
                 context.level().getRandom().nextFloat() < 0.1f &&
                 context.value() >= 32 &&
@@ -71,8 +71,7 @@ public final class ModFluidTransforms {
                 context.trigger() == FluidTransformTrigger.VIBRATION &&
                 context.state().isSource() &&
                 context.level().getRandom().nextFloat() < 0.1f &&
-                context.pos().closerThan(context.eventPos(), 6.0 + 0.5d) &&
-                context.value() >= 10,
+                context.pos().closerThan(context.eventPos(), 6.0 + 0.5d),
         ModBlocks.OSCILLITE_BLOCK,
         Optional.of(() -> ParticleTypes.SCULK_SOUL),
         Optional.of(() -> SoundEvents.GLASS_PLACE),

@@ -29,8 +29,6 @@ public record FluidTransform(
 
     /// Helper(s)
     public static boolean isAdjacentTo(Context context, Set<Supplier<Block>> adjacentBlocks) {
-        ServerLevel level = context.level;
-        if (level.getRandom().nextFloat() < 0.25f) return false;
         for (Direction direction : Direction.values()) {
             BlockState adjacentState = context.level.getBlockState(context.pos.relative(direction));
             for (Supplier<Block> block : adjacentBlocks) if (adjacentState.is(block.get())) return true;

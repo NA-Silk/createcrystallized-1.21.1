@@ -51,8 +51,8 @@ public class AirCurrentFluidTransformationMixin {
     private void tickAffectedFluids(Level world, CallbackInfo ci) {
         // Validate air current
         if (source.isSourceRemoved() || direction == null) return;
-        float speed = Math.abs(source.getSpeed());
-        if (speed < 1e-4f) return;
+        float speed = source.getSpeed();
+        if (Math.abs(speed) < 1e-4f) return;
         if (!(world instanceof ServerLevel level)) return;
 
         // Iterate over fluid positions

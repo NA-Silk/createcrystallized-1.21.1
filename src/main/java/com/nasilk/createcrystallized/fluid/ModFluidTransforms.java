@@ -40,7 +40,7 @@ public final class ModFluidTransforms {
     /// PROPULSITE FLURRY
     public static final FluidTransform PROPULSITE_SETTINGS = new FluidTransform(
         context ->
-                context.trigger() == FluidTransformTrigger.AIR_CURRENT && // Crystalize works on push AND pull, suppose its fine, just something to note.
+                context.trigger() == FluidTransformTrigger.AIR_CURRENT && // Crystallize works on push AND pull, suppose its fine, just something to note.
                 context.state().isSource() &&
                 context.level().getRandom().nextFloat() < 0.1f &&
                 context.value() >= 32 &&
@@ -49,7 +49,7 @@ public final class ModFluidTransforms {
         Optional.of(ModParticleTypes.PROPULSITE_PARTICLES),
         Optional.of(() -> SoundEvents.GLASS_PLACE),
         true,
-        "motion_made_manifest" //FIXME does not pop advancement on innitial crystalize, chain crystalize still pops it
+        "motion_made_manifest"
     );
 
     public static final FluidTransform LAVENDER_PROPULSITE_SETTINGS = new FluidTransform(
@@ -62,7 +62,7 @@ public final class ModFluidTransforms {
         Optional.of(ModParticleTypes.LAVENDER_PROPULSITE_PARTICLES),
         Optional.of(() -> SoundEvents.GLASS_PLACE),
         true,
-        "motion_made_mauve" //FIXME does not pop advancement  on innitial crystalize, chain crystalize still pops it
+        "motion_made_mauve"
     );
 
     /// OSCILLITE SUSPENSION
@@ -88,6 +88,6 @@ public final class ModFluidTransforms {
         Optional.of(() -> ParticleTypes.SCULK_SOUL),
         Optional.of(() -> SoundEvents.GLASS_PLACE),
         true,
-        "a_change_of_frequency" //FIXME does not pop advancement on innitial crystalize, chain crystalize still pops it
+        "a_change_of_frequency"
     );
 }

@@ -34,8 +34,7 @@ public class VibrationEventListener {
             Holder<GameEvent> gameEvent = event.getVanillaEvent();
 
             // Blacklist of unaccepted sounds, more robust than the previous frequency system
-            if (
-                !gameEvent.is(GameEventTags.VIBRATIONS) ||
+            if (!gameEvent.is(GameEventTags.VIBRATIONS) ||
                 GameEvent.STEP.is(gameEvent) ||
                 GameEvent.SWIM.is(gameEvent) ||
                 GameEvent.FLAP.is(gameEvent) ||
@@ -53,11 +52,8 @@ public class VibrationEventListener {
                 GameEvent.ELYTRA_GLIDE.is(gameEvent)
             ) return;
 
-            // Get vibration frequency
-            int frequency = VibrationSystem.getGameEventFrequency(gameEvent);
-
-            vibrationEventLevel(level, BlockPos.containing(event.getEventPosition()), frequency
-            );
+            // Get vibration frequency and trigger level stage
+            vibrationEventLevel(level, BlockPos.containing(event.getEventPosition()), VibrationSystem.getGameEventFrequency(gameEvent));
         }
     }
 
@@ -85,7 +81,7 @@ public class VibrationEventListener {
             }
         }
 
-        // Run fluidState checks if correct fluids are found
+        // Run fluidState checks on section if correct fluids are found
         if (hasFluid) vibrationEventSection(level, vibrationPos, frequency);
     }
 
@@ -98,7 +94,6 @@ public class VibrationEventListener {
             // Get fluid state and run vibration logic
             FluidState state = level.getFluidState(pos);
             if (state.getType() instanceof TransformBaseFlowingFluid fluid) {
-
                 // Try transformations for current TransformBaseFlowingFluid fluid
                 fluid.tryTransform(new FluidTransform.Context(
                     level, pos, state, FluidTransformTrigger.VIBRATION, vibrationPos, frequency

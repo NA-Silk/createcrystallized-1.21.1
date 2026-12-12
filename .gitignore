@@ -38,6 +38,3 @@ run/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
-
-### In Progress ###
-src/main/java/com/nasilk/createcrystallized/item/embeddable/

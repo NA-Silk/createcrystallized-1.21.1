@@ -9,7 +9,6 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 public class DensiteWellPullParticle extends DustParticle {
-    private static final int PULL_PARTICLE_TRAVEL_TICKS = ModConfigs.client().particleConfig.wellParticleTravelTicks.get();
     private static final DustParticleOptions OPTIONS = new DustParticleOptions(new Vector3f(0.025f, 0.020f, 0.030f), 1.0f);
 
     protected DensiteWellPullParticle(
@@ -20,7 +19,7 @@ public class DensiteWellPullParticle extends DustParticle {
     ) {
         super(level, x, y, z, xSpeed, ySpeed, zSpeed, OPTIONS, sprites);
         this.setParticleSpeed(xSpeed, ySpeed, zSpeed);
-        this.lifetime = PULL_PARTICLE_TRAVEL_TICKS;
+        this.lifetime = ModConfigs.server().blockConfig.wellConfig.wellParticleTravelTicks.get();
         this.friction = 1.0f;
         this.gravity = 0.0f;
         this.hasPhysics = false;

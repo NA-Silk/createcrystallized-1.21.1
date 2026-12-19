@@ -76,7 +76,7 @@ public class DensiteWellEntity extends BlockEntity implements IHaveGoggleInforma
             FIELD_RADIUS_CURVE[i] = RADIUS_SCALE * i;
             FIELD_RADIUS_SQUARED_CURVE[i] = FIELD_RADIUS_CURVE[i] * FIELD_RADIUS_CURVE[i];
         }
-        PULL_PARTICLE_TRAVEL_TICKS = (double) ModConfigs.client().particleConfig.wellParticleTravelTicks.get();
+        PULL_PARTICLE_TRAVEL_TICKS = (double) wellConfig.wellParticleTravelTicks.get();
     }
 
     // Cache

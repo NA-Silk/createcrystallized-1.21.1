@@ -79,8 +79,8 @@ public class DensiteWellMultiblockEntity extends AbstractMultiblockEntity implem
                 FIELD_RADIUS_CURVE[i][j] = RADIUS_SCALE * j * s1;
                 FIELD_RADIUS_SQUARED_CURVE[i][j] = FIELD_RADIUS_CURVE[i][j] * FIELD_RADIUS_CURVE[i][j];
             }
+            //THERE WAS CODE HERE ABOUT THE DENSITE WELL PARTICLE SPEED BUT I KILLED IT, SEE THE SAME LINE IN THE DENSITE WELL ENTITY
         }
-        PULL_PARTICLE_TRAVEL_TICKS = ModConfigs.client().particleConfig.wellParticleTravelTicks.get();
     }
 
     // Cache

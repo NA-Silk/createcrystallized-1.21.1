@@ -2,7 +2,6 @@ package com.nasilk.createcrystallized.item.custom;
 
 import com.nasilk.createcrystallized.common.ModSounds;
 import com.simibubi.create.content.equipment.goggles.GogglesItem;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -39,9 +38,19 @@ public class PebbleItem extends BlockItem implements Equipable {
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-        if (!(level instanceof ClientLevel clientLevel)) return;
+        if (!level.isClientSide) return;
         if (slotId != Inventory.SLOT_OFFHAND) return;
-        if (level.random.nextDouble() < AMBIENT_RATE)
-            clientLevel.playLocalSound(entity, ModSounds.PEBBLE_AMBIENT.get(), SoundSource.VOICE, 1.0f, 1.0f);
+        if (level.random.nextDouble() < AMBIENT_RATE) {
+            level.playLocalSound(
+                entity.getX(),
+                entity.getY(),
+                entity.getZ(),
+                ModSounds.PEBBLE_AMBIENT.get(),
+                SoundSource.VOICE,
+                1.0f,
+                1.0f,
+                false
+            );
+        }
     }
 }
